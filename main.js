@@ -1444,10 +1444,10 @@
     if (!list.length) {
       toolGrid.innerHTML = `
         <div class="tool-empty">
-          <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 80 tools directly in Zoth Studio v2.</p>
+          <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 86 tools directly in Zoth Studio v2.</p>
           <div class="tool-empty-actions">
             <button type="button" class="chip" id="resetToolSearchBtn">reset filter</button>
-            <a class="btn ghost-gold" href="https://zoth.nullai.tech">Open All 80 Tools →</a>
+            <a class="btn ghost-gold" href="https://zoth.nullai.tech">Open All 86 Tools →</a>
           </div>
         </div>
       `;
@@ -1648,7 +1648,7 @@
       window.location.href = '/game.html';
       return 'launching world-of-zoth v2.0 in browser...';
     },
-    ls: () => 'world-of-zoth.apk (2.1MB)  zoth-studio-v2/ (80 tools, 79 public repos)  zothos-v3.4/ (23 daemons)  zothos-lite-v1.2/ (56 models)  zoth-civilization-v3.0/ (23 pantheon)  zothnet/  hermes-zoth/  fieldkit/',
+    ls: () => 'world-of-zoth.apk (2.1MB)  zoth-studio-v2/ (86 tools, 79 public repos)  zothos-v3.4/ (23 daemons)  zothos-lite-v1.2/ (56 models)  zoth-civilization-v3.0/ (23 pantheon)  zothnet/  hermes-zoth/  fieldkit/',
     fx: arg => {
       if (['hybrid', 'braille', 'dither', 'ascii', 'lattice'].includes(arg)) {
         activeFx = arg;
