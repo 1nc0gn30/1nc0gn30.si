@@ -182,10 +182,51 @@ test('Production Guardrail: robots.txt, sitemap.xml, and netlify.toml invariants
   const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
   assert.ok(sitemap.includes('<loc>https://1nc0gn30.si/</loc>'));
   assert.ok(sitemap.includes('<loc>https://1nc0gn30.si/fieldkit.html</loc>'));
-  assert.ok(sitemap.includes('<lastmod>2026-11-25</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-13</lastmod>'));
+  assert.ok(!sitemap.includes('2026-11-25'), 'sitemap.xml must not contain stale 2026-11-25 timestamps');
 
   const netlify = fs.readFileSync(path.join(rootDir, 'netlify.toml'), 'utf8');
   for (const rule of ['X-Frame-Options = "SAMEORIGIN"', 'X-Content-Type-Options = "nosniff"', 'Referrer-Policy = "strict-origin-when-cross-origin"', 'from = "/*"', 'to = "/index.html"']) {
     assert.ok(netlify.includes(rule), `netlify.toml missing ${rule}`);
+  }
+});
+
+test('Ground Truth Consistency (2026-12-13): zero stale counters, versions, or inaccurate crypto strings', () => {
+  const checkedFiles = [
+    'index.html',
+    'llms.txt',
+    'llms-full.txt',
+    'sitemap.xml',
+    'main.js',
+    'README.md',
+    'assets/braille-character-board.txt',
+    'assets/braille-sprites.json'
+  ];
+  const forbidden = [
+    /80\s+Free\s+Tools/i,
+    /80\s+tools/i,
+    /86\s+tools/i,
+    /77\s+Tools/i,
+    /79\s+public/i,
+    /\bv1\.2\b/i,
+    /2026-11-25/,
+    /post-quantum\s+hybrid/i
+  ];
+  for (const rel of checkedFiles) {
+    const body = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+    for (const rx of forbidden) {
+      assert.ok(!rx.test(body), `${rel} contains stale/inaccurate pattern ${rx}`);
+    }
+  }
+
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const llms = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
+  const llmsFull = fs.readFileSync(path.join(rootDir, 'llms-full.txt'), 'utf8');
+  const mainJs = fs.readFileSync(path.join(rootDir, 'main.js'), 'utf8');
+  for (const needle of ['Zoth AutoBot v3.3.0', 'Zoth Spatial Desk v3.0.0', 'ZothNet v1.3.0', 'ZothOS-Lite v1.3.0', '87', '444', '143', '72']) {
+    assert.ok(indexHtml.includes(needle), `index.html missing ground-truth marker: ${needle}`);
+    assert.ok(llms.includes(needle), `llms.txt missing ground-truth marker: ${needle}`);
+    assert.ok(llmsFull.includes(needle), `llms-full.txt missing ground-truth marker: ${needle}`);
+    assert.ok(mainJs.includes(needle), `main.js missing ground-truth marker: ${needle}`);
   }
 });

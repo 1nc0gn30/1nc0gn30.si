@@ -1,5 +1,5 @@
 // 1nc0gn30.si — vanilla JS, zero deps.
-// 60fps Volumetric 360° Character Turntable, Dual-Reality Switcher, Live U+2800 Braille Synth & 80-Tool Ecosystem.
+// 60fps Volumetric 360° Character Turntable, Dual-Reality Switcher, Live U+2800 Braille Synth & 87-Tool Ecosystem.
 (() => {
   'use strict';
 
@@ -1356,7 +1356,7 @@
     renderSynth();
   }
 
-  // ---- 6. Searchable 40-Tool Picker (Real Tools from 80-Tool Zoth Studio v2) ----
+  // ---- 6. Searchable 40-Tool Picker (Featured Workstations from 87-Tool Zoth Studio v2) ----
   const TOOLS_BY_CAT = {
     popular: [
       ['Zoth ASCII Magic', 'image / video → braille & ascii', 'Convert images, video, or 3D models into sub-pixel Unicode Braille and 24-bit ANSI/HTML/SVG.', 'zoth-ascii-magic', 'zoth-ascii-magic'],
@@ -1444,10 +1444,10 @@
     if (!list.length) {
       toolGrid.innerHTML = `
         <div class="tool-empty">
-          <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 86 tools directly in Zoth Studio v2.</p>
+          <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 87 tools directly in Zoth Studio v2.</p>
           <div class="tool-empty-actions">
             <button type="button" class="chip" id="resetToolSearchBtn">reset filter</button>
-            <a class="btn ghost-gold" href="https://zoth.nullai.tech">Open All 86 Tools →</a>
+            <a class="btn ghost-gold" href="https://zoth.nullai.tech">Open All 87 Tools →</a>
           </div>
         </div>
       `;
@@ -1627,19 +1627,22 @@
 
   const NEOFETCH = [
     '  ⣀⣤⣶⣿⣿⣿⣿⣶⣤⣀      1nc0gn30@nullai.tech',
-    ' ⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     ──────────────────────────────',
-    ' ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     OS:      ZothOS v3.4.0 (Debian 13 KDE 6)',
-    ' ⢿⣿⣿⡿⠋⠀⠀⠙⢿⣿⣿⡿     Lite:    ZothOS-Lite v1.2 (56 Models · toram)',
-    '  ⠻⣿⣷⣤⣀⣀⣤⣾⣿⠟      Studio:  Zoth Studio v2 (80 Free Tools)',
-    '    ⠉⠛⠿⠿⠿⠛⠉        Agents:  Zoth Civilization v3.0 (23 Pantheon)',
-    '                    Mesh:    ZothNet 3-Hop Sphinx Mixnet',
-    '                    Access:  100% Free · Zero Paywalls · Zero Egress'
+    ' ⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     ────────────────────────────────────────────',
+    ' ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     OS:      ZothOS v3.4.0 (Debian 13 KDE 6 · 444 CLI · 146 tests)',
+    ' ⢿⣿⣿⡿⠋⠀⠀⠙⢿⣿⣿⡿     Lite:    ZothOS-Lite v1.3.0 (Dual-Boot Sandbox · 56 Models · toram)',
+    '  ⠻⣿⣷⣤⣀⣀⣤⣾⣿⠟      Studio:  Zoth Studio v2 (87 Tools: 43 Web + 44 CLI · 178 routes)',
+    '    ⠉⠛⠿⠿⠿⠛⠉        Bots:    Zoth AutoBot v3.3.0 (:8192) · Bot OS v2.1.0 (:8190)',
+    '                    Agents:  Zoth Civilization v3.0.0 (23 Pantheon · 13 APIs · 157 tests)',
+    '                    Mesh:    ZothNet v1.3.0 (3/5-Hop Sphinx 1,280B · Vaelor L1 · 15 MCP)',
+    '                    XR/VPS:  Zoth Spatial Desk v3.0.0 (16 Quest 3S VR apps · Stream v10.0)',
+    '                    GitHub:  143 repos (1nc0gn30) + 72 repos (NullAITech)',
+    '                    Access:  100% Free · Zero Paywalls · Zero Telemetry'
   ].join('\n');
 
   const CMD = {
-    help: () => 'cmds: neofetch whoami ls apk game fx <hybrid|braille|dither|ascii|lattice> loop <auto|spin|action> theme zoth zothos lite civ zothnet hermes fieldkit links tip clear exit',
+    help: () => 'cmds: neofetch whoami ls apk game fx <hybrid|braille|dither|ascii|lattice> loop <auto|spin|action> theme zoth autobot zothos lite civ zothnet spatial hermes fieldkit links tip clear exit',
     neofetch: () => NEOFETCH,
-    whoami: () => '1nc0gn30 (@1nc0gn30) · Neal Frazier Tech · NullAI Platform.',
+    whoami: () => '1nc0gn30 (@1nc0gn30) · Neal Frazier Tech · NullAI Platform (143 + 72 public GitHub repos).',
     apk: () => {
       window.location.href = '/world-of-zoth.apk';
       return 'downloading world-of-zoth.apk (2.1MB)...';
@@ -1648,7 +1651,7 @@
       window.location.href = '/game.html';
       return 'launching world-of-zoth v2.0 in browser...';
     },
-    ls: () => 'world-of-zoth.apk (2.1MB)  zoth-studio-v2/ (86 tools, 79 public repos)  zothos-v3.4/ (23 daemons)  zothos-lite-v1.2/ (56 models)  zoth-civilization-v3.0/ (23 pantheon)  zothnet/  hermes-zoth/  fieldkit/',
+    ls: () => 'world-of-zoth.apk  zoth-studio-v2/ (87 tools, 85 unique repos, 45 workstations, 178 routes)  zoth-autobot-v3.3.0/ (:8192)  zoth-bot-os-v2.1.0/ (:8190)  zothos-v3.4.0/ (444 CLI, 146 tests)  zothos-lite-v1.3.0/ (56 models)  zothnet-v1.3.0/ (3/5-hop sphinx, 15 MCP)  zoth-civilization-v3.0.0/ (23 pantheon, 157 tests)  zoth-vr-desk-v3.0.0/ (16 quest 3s apps, vps stream v10.0)  hermes-zoth/  fieldkit/',
     fx: arg => {
       if (['hybrid', 'braille', 'dither', 'ascii', 'lattice'].includes(arg)) {
         activeFx = arg;
@@ -1672,15 +1675,17 @@
       applyReality(next);
       return 'reality switched to ' + next;
     },
-    zoth: () => 'zoth studio v2: 80 free tools (56 web/webgpu + 24 cli, 79 public github repos) -> https://zoth.nullai.tech',
-    zothos: () => 'zothos v3.4.0: debian 13 · kde plasma 6 · 23 daemons · 80 cli tools · agent bridge (:8102) -> https://zothos.nullai.tech',
-    lite: () => 'zothos-lite v1.2: amnesic monotone (#F7F7F4/#000000) live usb/iso · 56 curated models · toram -> https://zothos-lite.nullai.tech',
-    civ: () => 'zoth civilization v3.0: 23 pantheon agents · 22-key sanctuary · deepseek flash x hermes -> https://zoth-civilization.netlify.app',
-    zothnet: () => 'zothnet: zero-cloud encrypted mesh & 3-hop sphinx mixnet -> https://zothnet.nullai.tech',
+    zoth: () => 'zoth studio v2: 87 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 85 unique repos, 45 workstations, 178 routes) · autobot v3.3.0 (:8192) · bot os v2.1.0 (:8190) -> https://zoth.nullai.tech',
+    autobot: () => 'zoth autobot v3.3.0 (:8192) + zoth bot os v2.1.0 (:8190): specialist project-bot forge, routing, calibration & daemon lifecycle -> https://zoth.nullai.tech',
+    zothos: () => 'zothos v3.4.0 (zothos-3.4-amd64.iso): debian 13 · kde plasma 6 · 444 chroot cli binaries · 146 tests · zoth-vps v2.6 · zoth-sandbox · zothnet-tor-mode -> https://zothos.nullai.tech',
+    lite: () => 'zothos-lite v1.3.0: dual-boot sandbox & zothnet privacy edition · volatile ram ed25519/x25519 .zoth rotation · 3/5-hop sphinx + chaff toggle · 56 curated models across 8 providers -> https://zothos-lite.nullai.tech',
+    civ: () => 'zoth civilization v3.0.0: 23 pantheon agents · 22-key sanctuary · 13 civic/pantheon analytics apis · 6 standalone civic dashboards · 157 tests -> https://zoth-civilization.netlify.app',
+    zothnet: () => 'zothnet v1.3.0: 3/5-hop sphinx 1,280b mixnet (x25519 + ed25519 + chacha20-poly1305 per-hop aead subkeys) · 60d pinned guard · stream isolation · obfs4/tls1.3-mimic/quic-noise · chaff · zero-js shield · loopback socks5 · vaelor l1 dag · 15 mcp tools -> https://zothnet.nullai.tech',
+    spatial: () => 'zoth spatial desk v3.0.0: 60fps 1080p va-api/nvenc webcodecs · 25-joint webxr hands · touchable 3d keyboard · quest 3/3s apk + 16 quest 3s vr apps + 24/7 vps studio stream v10.0 -> https://github.com/1nc0gn30/zoth-vr-desk',
     hermes: () => 'hermes-zoth: git clone https://github.com/1nc0gn30/hermes-zoth && cd hermes-zoth && ./install.sh',
     fieldkit: () => 'fieldkit: physical ai & smart-glasses standard coined by 1nc0gn30 -> /fieldkit.html',
-    nullai: () => 'https://nullai.tech · NullAI Platform · 100% open-access.',
-    links: () => 'x.com/1nc0gn30 · github.com/1nc0gn30 · github.com/NullAITech · nullai.tech',
+    nullai: () => 'https://nullai.tech · NullAI Platform · 143 (1nc0gn30) + 72 (NullAITech) public GitHub repos.',
+    links: () => 'x.com/1nc0gn30 · github.com/1nc0gn30 (143) · github.com/NullAITech (72) · nullai.tech · zoth.nullai.tech · zothos.nullai.tech · zothos-lite.nullai.tech · zothnet.nullai.tech',
     tip: () => 'stripe: https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X · sol: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK',
     sudo: () => 'nice try.',
     clear: () => { if (out) out.textContent = ''; return null; },

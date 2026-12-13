@@ -9,11 +9,16 @@
     "bg": "#000000"
   },
   "stats": {
-    "zoth_studio_tools": 77,
-    "browser_tools": 55,
-    "cli_tools": 22,
-    "zothos_workstations": 43,
-    "loopback_daemons": 23
+    "zoth_studio_tools": 87,
+    "browser_tools": 43,
+    "cli_tools": 44,
+    "unique_studio_repos": 85,
+    "zothos_workstations": 45,
+    "prerendered_routes": 178,
+    "zothos_cli_binaries": 444,
+    "zothos_tests": 146,
+    "github_1nc0gn30_repos": 143,
+    "github_nullaitech_repos": 72
   },
   "poses": {
     "front": {
