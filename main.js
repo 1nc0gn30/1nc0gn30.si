@@ -1631,7 +1631,7 @@
     ' ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     OS:      ZothOS v3.4.0 (Debian 13 KDE 6 · 444 CLI · 146 tests)',
     ' ⢿⣿⣿⡿⠋⠀⠀⠙⢿⣿⣿⡿     Lite:    ZothOS-Lite v1.3.0 (Dual-Boot Sandbox · 56 Models · toram)',
     '  ⠻⣿⣷⣤⣀⣀⣤⣾⣿⠟      Studio:  Zoth Studio v2 (87 Tools: 43 Web + 44 CLI · 178 routes)',
-    '    ⠉⠛⠿⠿⠿⠛⠉        Bots:    Zoth AutoBot v3.3.0 (:8192) · Bot OS v2.1.0 (:8190)',
+    '    ⠉⠛⠿⠿⠿⠛⠉        Bots:    Zoth AutoBot v4.2.0 (:8192 · 18 MCP) · Bot OS v2.1.0 (:8190)',
     '                    Agents:  Zoth Civilization v3.0.0 (23 Pantheon · 13 APIs · 157 tests)',
     '                    Mesh:    ZothNet v1.3.0 (3/5-Hop Sphinx 1,280B · Vaelor L1 · 15 MCP)',
     '                    XR/VPS:  Zoth Spatial Desk v3.0.0 (16 Quest 3S VR apps · Stream v10.0)',
@@ -1651,7 +1651,7 @@
       window.location.href = '/game.html';
       return 'launching world-of-zoth v2.0 in browser...';
     },
-    ls: () => 'world-of-zoth.apk  zoth-studio-v2/ (87 tools, 85 unique repos, 45 workstations, 178 routes)  zoth-autobot-v3.3.0/ (:8192)  zoth-bot-os-v2.1.0/ (:8190)  zothos-v3.4.0/ (444 CLI, 146 tests)  zothos-lite-v1.3.0/ (56 models)  zothnet-v1.3.0/ (3/5-hop sphinx, 15 MCP)  zoth-civilization-v3.0.0/ (23 pantheon, 157 tests)  zoth-vr-desk-v3.0.0/ (16 quest 3s apps, vps stream v10.0)  hermes-zoth/  fieldkit/',
+    ls: () => 'world-of-zoth.apk  zoth-studio-v2/ (87 tools, 85 unique repos, 45 workstations, 178 routes)  zoth-autobot-v4.2.0/ (:8192, 18 MCP)  zoth-bot-os-v2.1.0/ (:8190)  zothos-v3.4.0/ (444 CLI, 146 tests)  zothos-lite-v1.3.0/ (56 models)  zothnet-v1.3.0/ (3/5-hop sphinx, 15 MCP)  zoth-civilization-v3.0.0/ (23 pantheon, 157 tests)  zoth-vr-desk-v3.0.0/ (16 quest 3s apps, vps stream v10.0)  hermes-zoth/  fieldkit/',
     fx: arg => {
       if (['hybrid', 'braille', 'dither', 'ascii', 'lattice'].includes(arg)) {
         activeFx = arg;
@@ -1675,8 +1675,8 @@
       applyReality(next);
       return 'reality switched to ' + next;
     },
-    zoth: () => 'zoth studio v2: 87 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 85 unique repos, 45 workstations, 178 routes) · autobot v3.3.0 (:8192) · bot os v2.1.0 (:8190) -> https://zoth.nullai.tech',
-    autobot: () => 'zoth autobot v3.3.0 (:8192) + zoth bot os v2.1.0 (:8190): specialist project-bot forge, routing, calibration & daemon lifecycle -> https://zoth.nullai.tech',
+    zoth: () => 'zoth studio v2: 87 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 85 unique repos, 45 workstations, 178 routes) · autobot v4.2.0 (:8192, 18 mcp) · bot os v2.1.0 (:8190) -> https://zoth.nullai.tech',
+    autobot: () => 'zoth autobot v4.2.0 (:8192) + zoth bot os v2.1.0 (:8190): native agy/hermes/muse auto-routing, bot fleet studio, workspace auto-harvest, corpus backfill, single-bot export/import/clone, 60fps showreel, /showcase & 18 mcp tools -> https://zoth.nullai.tech/tools/zoth-autobot',
     zothos: () => 'zothos v3.4.0 (zothos-3.4-amd64.iso): debian 13 · kde plasma 6 · 444 chroot cli binaries · 146 tests · zoth-vps v2.6 · zoth-sandbox · zothnet-tor-mode -> https://zothos.nullai.tech',
     lite: () => 'zothos-lite v1.3.0: dual-boot sandbox & zothnet privacy edition · volatile ram ed25519/x25519 .zoth rotation · 3/5-hop sphinx + chaff toggle · 56 curated models across 8 providers -> https://zothos-lite.nullai.tech',
     civ: () => 'zoth civilization v3.0.0: 23 pantheon agents · 22-key sanctuary · 13 civic/pantheon analytics apis · 6 standalone civic dashboards · 157 tests -> https://zoth-civilization.netlify.app',

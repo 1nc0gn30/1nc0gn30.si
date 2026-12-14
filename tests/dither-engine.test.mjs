@@ -182,7 +182,7 @@ test('Production Guardrail: robots.txt, sitemap.xml, and netlify.toml invariants
   const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
   assert.ok(sitemap.includes('<loc>https://1nc0gn30.si/</loc>'));
   assert.ok(sitemap.includes('<loc>https://1nc0gn30.si/fieldkit.html</loc>'));
-  assert.ok(sitemap.includes('<lastmod>2026-12-13</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-14</lastmod>'));
   assert.ok(!sitemap.includes('2026-11-25'), 'sitemap.xml must not contain stale 2026-11-25 timestamps');
 
   const netlify = fs.readFileSync(path.join(rootDir, 'netlify.toml'), 'utf8');
@@ -191,7 +191,7 @@ test('Production Guardrail: robots.txt, sitemap.xml, and netlify.toml invariants
   }
 });
 
-test('Ground Truth Consistency (2026-12-13): zero stale counters, versions, or inaccurate crypto strings', () => {
+test('Ground Truth Consistency (2026-12-14): zero stale counters, versions, or inaccurate crypto strings', () => {
   const checkedFiles = [
     'index.html',
     'llms.txt',
@@ -223,7 +223,7 @@ test('Ground Truth Consistency (2026-12-13): zero stale counters, versions, or i
   const llms = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
   const llmsFull = fs.readFileSync(path.join(rootDir, 'llms-full.txt'), 'utf8');
   const mainJs = fs.readFileSync(path.join(rootDir, 'main.js'), 'utf8');
-  for (const needle of ['Zoth AutoBot v3.3.0', 'Zoth Spatial Desk v3.0.0', 'ZothNet v1.3.0', 'ZothOS-Lite v1.3.0', '87', '444', '143', '72']) {
+  for (const needle of ['Zoth AutoBot v4.2.0', 'Zoth Spatial Desk v3.0.0', 'ZothNet v1.3.0', 'ZothOS-Lite v1.3.0', '87', '444', '143', '72']) {
     assert.ok(indexHtml.includes(needle), `index.html missing ground-truth marker: ${needle}`);
     assert.ok(llms.includes(needle), `llms.txt missing ground-truth marker: ${needle}`);
     assert.ok(llmsFull.includes(needle), `llms-full.txt missing ground-truth marker: ${needle}`);

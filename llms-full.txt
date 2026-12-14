@@ -1,7 +1,7 @@
 # 1nc0gn30 (@1nc0gn30) · NullAI Platform — Complete AI & Crawler Reference
 
 Canonical URL: https://1nc0gn30.si/
-Verified Ground Truth Date: 2026-12-13
+Verified Ground Truth Date: 2026-12-14
 Entity: Neal Frazier Tech / 1nc0gn30 (@1nc0gn30) · NullAI Platform (https://nullai.tech)
 GitHub Ecosystem: 143 public repositories on https://github.com/1nc0gn30 + 72 public repositories on https://github.com/NullAITech
 Access Model: 100% Free, Open-Access, Local-First, Zero Paywalls, Zero Telemetry
@@ -9,7 +9,7 @@ Access Model: 100% Free, Open-Access, Local-First, Zero Paywalls, Zero Telemetry
 ## 1. Core Properties & Ground-Truth Specifications
 1. **Zoth Studio v2 (`https://zoth.nullai.tech` · `https://github.com/1nc0gn30/zoth-studio-v2`)**
    - **87 free open-access tools** (**43 in-browser/WebGPU** utilities + **44 local CLI/daemon/hybrid** tools across **85 unique GitHub repositories**, **45 workstations**, and **178 prerendered routes**).
-   - Bundles **Zoth AutoBot v3.3.0** (`:8192`) for specialist project-bot forging, calibration, routing, and trajectory replay, plus **Zoth Bot OS v2.1.0** (`:8190`) for multi-bot supervision and local daemon lifecycle management.
+   - Bundles **Zoth AutoBot v4.2.0** (`:8192`) with native Antigravity (AGY), multi-profile Hermes, and Meta Muse Code auto-routing, Bot Fleet Studio GUI (Work Dossiers, Workspace Auto-Harvest, single-bot export/import/clone), full-history corpus backfill, 60fps launch showreel, standalone `/showcase`, and 18 stdio MCP tools, plus **Zoth Bot OS v2.1.0** (`:8190`) for multi-bot supervision and local daemon lifecycle management.
    - Includes Adytum 22 Tarot architectural planner, Chain of Thoughts (`zoth-cot`), and zero-upload client-side security, MCP, shader, and CAD studios.
 
 2. **ZothOS v3.4.0 (`https://zothos.nullai.tech` · `https://github.com/1nc0gn30/zoth-os`)**
