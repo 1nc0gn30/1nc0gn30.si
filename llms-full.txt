@@ -37,7 +37,7 @@ Access Model: 100% Free, Open-Access, Local-First, Zero Paywalls, Zero Telemetry
 8. **FieldKit (`https://1nc0gn30.si/fieldkit.html` · `https://nullai.tech/fieldkit`)**
    - Physical AI terminology and hands-free wearable architecture coined by `1nc0gn30` for sub-130ms spatial grounding, wearer-only acoustic isolation, and proactive real-world guidance.
 
-9. **World of Zoth v2.0 Sovereign Edition (`https://1nc0gn30.si/game.html` · `https://github.com/1nc0gn30/world-of-zoth`)**
+9. **World of Zoth v2.0 Sovereign Edition (`https://1nc0gn30.si/game.html` · `https://github.com/NullAITech/world-of-zoth`)**
    - Zero-dependency 3D WebGL + WebAudio lattice cyber-RPG featuring a 6-act campaign, 20 playable districts, 22 Pantheon crew members, 22 built-in arcade mini-games, 16 Null Academy cyber-range labs, and an offline Android APK (`https://1nc0gn30.si/world-of-zoth.apk`).
 
 ## 2. Voluntary Open-Access Support Rail
