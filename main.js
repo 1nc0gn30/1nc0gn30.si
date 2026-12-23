@@ -1462,51 +1462,7 @@
       return;
     }
 
-    const NULLAI_TOOL_REPOS = new Set([
-    'aeo-graph-engine',
-    'agent-budget-sentinel',
-    'agent-capsule-jail',
-    'agent-egress-sentinel',
-    'agent-flight-recorder',
-    'agent-gods-eye',
-    'agent-mock-twin',
-    'agent-policy-auditor',
-    'agent-prompt-firewall',
-    'audiocipher-stego-engine',
-    'badge3d-coin-generator',
-    'cron-rhythm-studio',
-    'cwv-speed-engine',
-    'cyber-turtle-studio',
-    'datamosh-glitch-studio',
-    'deepsearch-research-agent',
-    'digital-asset-forge',
-    'envguard-secrets-vault',
-    'jwt-inspector-guard',
-    'mcp-lens',
-    'nexus-3d-scene-studio',
-    'osint-scout-skill',
-    'payload-entropy-studio',
-    'polyglot-framework-exporter',
-    'promptmaster-studio',
-    'pwa-manifest-builder',
-    'reality-shader-forge',
-    'regex-droid-builder',
-    'robots-txt-auditor',
-    'schema-illustrator-studio',
-    'subsweep-lead-scanner',
-    'ufo-sacred-geometry',
-    'vector-search-engine',
-    'vision-gesture-control',
-    'web-security-guard',
-    'webmcp-protocol-inspector',
-    'yara-sigma-forge',
-    'zoth-webgen'
-  ]);
-  function toolRepoUrl(repo) {
-    return `https://github.com/${NULLAI_TOOL_REPOS.has(repo) ? 'NullAITech' : '1nc0gn30'}/${repo}`;
-  }
-
-  toolGrid.innerHTML = list.map(([name, tag, desc, id, repo]) => `
+    toolGrid.innerHTML = list.map(([name, tag, desc, id, repo]) => `
       <article class="tool-item">
         <div>
           <div class="tool-top">
@@ -1519,7 +1475,7 @@
           <a href="https://zoth.tech/tools/${id}">Open Studio →</a>
           <div class="tool-foot-meta">
             <button type="button" class="tool-copy-btn" data-tool-copy="https://zoth.tech/tools/${id}" title="Copy direct tool URL">copy url</button>
-            <a class="repo-link" href="${toolRepoUrl(repo)}">github ↗</a>
+            <a class="repo-link" href="https://github.com/NullAITech/${repo}">github ↗</a>
           </div>
         </div>
       </article>
