@@ -1,8 +1,8 @@
 ================================================================================
   1nc0gn30 · HOODED BUILDER @ NULLAI · CHARACTER BOARD & BRAILLE LATTICE SPEC
   https://1nc0gn30.si · Unicode U+2800 (2x4 Sub-Pixel) + Ordered Bayer 4x4
-  Zoth Studio v2 (87 Tools: 43 Browser/WebGPU + 44 CLI/Daemon · 85 Unique Repos · 178 Routes)
-  ZothOS v3.4.0 (444 CLI · 146 Tests) · ZothOS-Lite v1.3.0 (56 Models) · ZothNet v1.3.0 · Zoth Spatial Desk v3.0.0
+  Zoth Studio v2 (88 Tools: 43 Browser/WebGPU + 44 CLI/Daemon · 86 Unique Repos · 184 Routes)
+  ZothOS v3.4.0 (445 CLI · 146 Tests) · ZothOS-Lite v1.3.0 (56 Models) · ZothNet v1.3.0 · Zoth Spatial Desk v3.0.0
 ================================================================================
 
 --- [ 3D PERSPECTIVE BRAILLE LATTICE (FRAME 0) ] ---

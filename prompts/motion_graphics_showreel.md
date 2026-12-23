@@ -16,7 +16,7 @@ Hero Anchor: A #F5B82E burnished gold 360-degree volumetric hooded figure render
 
 Scene Breakdown & Exact On-Screen Copy:
 - Scene 1 (0:00 - 0:02): Pitch-black CRT snaps to life with a golden Braille shockwave. Text: "ZERO ACCOUNTS. ZERO TELEMETRY."
-- Scene 2 (0:02 - 0:05): Hooded sentinel spins 180 degrees through a helical Braille vortex into the Bento grid. Text: "87 FREE BROWSER & CLI STUDIOS."
+- Scene 2 (0:02 - 0:05): Hooded sentinel spins 180 degrees through a helical Braille vortex into the Bento grid. Text: "88 FREE BROWSER & CLI STUDIOS."
 - Scene 3 (0:05 - 0:08): Fast zoom into Debian 13 KDE Plasma 6 + ZothOS-Lite v1.3.0 toram boot console. Text: "SOVEREIGN LINUX · 444 CLI BINARIES · 56 MODELS."
 - Scene 4 (0:08 - 0:11): Isometric 3D lattice cut from World of Zoth v2.0 & FieldKit smart-glasses HUD. Text: "FROM 3D LATTICE WORLDS TO PHYSICAL AI."
 - Scene 5 (0:11 - 0:13): Live U+2800 Braille Sigil Synth rasterizes "100% OPEN ACCESS" at 60fps.

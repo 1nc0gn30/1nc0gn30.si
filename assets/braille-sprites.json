@@ -9,12 +9,12 @@
     "bg": "#000000"
   },
   "stats": {
-    "zoth_studio_tools": 87,
+    "zoth_studio_tools": 88,
     "browser_tools": 43,
-    "cli_tools": 44,
-    "unique_studio_repos": 85,
+    "cli_tools": 45,
+    "unique_studio_repos": 86,
     "zothos_workstations": 45,
-    "prerendered_routes": 178,
+    "prerendered_routes": 184,
     "zothos_cli_binaries": 444,
     "zothos_tests": 146,
     "github_1nc0gn30_repos": 143,

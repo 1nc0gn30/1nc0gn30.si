@@ -1,5 +1,5 @@
 // 1nc0gn30.si — vanilla JS, zero deps.
-// 60fps Volumetric 360° Character Turntable, Dual-Reality Switcher, Live U+2800 Braille Synth & 87-Tool Ecosystem.
+// 60fps Volumetric 360° Character Turntable, Dual-Reality Switcher, Live U+2800 Braille Synth & 88-Tool Ecosystem.
 (() => {
   'use strict';
 
@@ -1356,7 +1356,7 @@
     renderSynth();
   }
 
-  // ---- 6. Searchable 40-Tool Picker (Featured Workstations from 87-Tool Zoth Studio v2) ----
+  // ---- 6. Searchable 40-Tool Picker (Featured Workstations from 88-Tool Zoth Studio v2) ----
   const TOOLS_BY_CAT = {
     popular: [
       ['Zoth ASCII Magic', 'image / video → braille & ascii', 'Convert images, video, or 3D models into sub-pixel Unicode Braille and 24-bit ANSI/HTML/SVG.', 'zoth-ascii-magic', 'zoth-ascii-magic'],
@@ -1444,10 +1444,10 @@
     if (!list.length) {
       toolGrid.innerHTML = `
         <div class="tool-empty">
-          <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 87 tools directly in Zoth Studio v2.</p>
+          <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 88 tools directly in Zoth Studio v2.</p>
           <div class="tool-empty-actions">
             <button type="button" class="chip" id="resetToolSearchBtn">reset filter</button>
-            <a class="btn ghost-gold" href="https://zoth.tech">Open All 87 Tools →</a>
+            <a class="btn ghost-gold" href="https://zoth.tech">Open All 88 Tools →</a>
           </div>
         </div>
       `;
@@ -1462,7 +1462,47 @@
       return;
     }
 
-    toolGrid.innerHTML = list.map(([name, tag, desc, id, repo]) => `
+    const NULLAI_TOOL_REPOS = new Set([
+    'aeo-graph-engine',
+    'agent-budget-sentinel',
+    'agent-capsule-jail',
+    'agent-egress-sentinel',
+    'agent-flight-recorder',
+    'agent-gods-eye',
+    'agent-mock-twin',
+    'agent-policy-auditor',
+    'agent-prompt-firewall',
+    'audiocipher-stego-engine',
+    'badge3d-coin-generator',
+    'cron-rhythm-studio',
+    'cwv-speed-engine',
+    'cyber-turtle-studio',
+    'datamosh-glitch-studio',
+    'deepsearch-research-agent',
+    'digital-asset-forge',
+    'envguard-secrets-vault',
+    'jwt-inspector-guard',
+    'mcp-lens',
+    'nexus-3d-scene-studio',
+    'osint-scout-skill',
+    'payload-entropy-studio',
+    'polyglot-framework-exporter',
+    'promptmaster-studio',
+    'pwa-manifest-builder',
+    'regex-droid-builder',
+    'schema-illustrator-studio',
+    'subsweep-lead-scanner',
+    'ufo-sacred-geometry',
+    'vector-search-engine',
+    'vision-gesture-control',
+    'web-security-guard',
+    'zoth-webgen'
+  ]);
+  function toolRepoUrl(repo) {
+    return `https://github.com/${NULLAI_TOOL_REPOS.has(repo) ? 'NullAITech' : '1nc0gn30'}/${repo}`;
+  }
+
+  toolGrid.innerHTML = list.map(([name, tag, desc, id, repo]) => `
       <article class="tool-item">
         <div>
           <div class="tool-top">
@@ -1475,7 +1515,7 @@
           <a href="https://zoth.tech/tools/${id}">Open Studio →</a>
           <div class="tool-foot-meta">
             <button type="button" class="tool-copy-btn" data-tool-copy="https://zoth.tech/tools/${id}" title="Copy direct tool URL">copy url</button>
-            <a class="repo-link" href="https://github.com/1nc0gn30/${repo}">github ↗</a>
+            <a class="repo-link" href="${toolRepoUrl(repo)}">github ↗</a>
           </div>
         </div>
       </article>
@@ -1628,9 +1668,9 @@
   const NEOFETCH = [
     '  ⣀⣤⣶⣿⣿⣿⣿⣶⣤⣀      1nc0gn30@nullai.tech',
     ' ⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     ────────────────────────────────────────────',
-    ' ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     OS:      ZothOS v3.4.0 (Debian 13 KDE 6 · 444 CLI · 146 tests)',
+    ' ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     OS:      ZothOS v3.4.0 (Debian 13 KDE 6 · 445 CLI · 146 tests)',
     ' ⢿⣿⣿⡿⠋⠀⠀⠙⢿⣿⣿⡿     Lite:    ZothOS-Lite v1.3.0 (Dual-Boot Sandbox · 56 Models · toram)',
-    '  ⠻⣿⣷⣤⣀⣀⣤⣾⣿⠟      Studio:  Zoth Studio v2 (87 Tools: 43 Web + 44 CLI · 178 routes)',
+    '  ⠻⣿⣷⣤⣀⣀⣤⣾⣿⠟      Studio:  Zoth Studio v2 (88 Tools: 43 Web + 45 CLI · 184 routes)',
     '    ⠉⠛⠿⠿⠿⠛⠉        Bots:    Zoth AutoBot v4.2.0 (:8192 · 18 MCP) · Bot OS v2.1.0 (:8190)',
     '                    Agents:  Zoth Civilization v3.0.0 (23 Pantheon · 13 APIs · 157 tests)',
     '                    Mesh:    ZothNet v1.3.0 (3/5-Hop Sphinx 1,280B · Vaelor L1 · 15 MCP)',
@@ -1651,7 +1691,7 @@
       window.location.href = '/game.html';
       return 'launching world-of-zoth v2.0 in browser...';
     },
-    ls: () => 'world-of-zoth.apk  zoth-studio-v2/ (87 tools, 85 unique repos, 45 workstations, 178 routes)  zoth-autobot-v4.2.0/ (:8192, 18 MCP)  zoth-bot-os-v2.1.0/ (:8190)  zothos-v3.4.0/ (444 CLI, 146 tests)  zothos-lite-v1.3.0/ (56 models)  zothnet-v1.3.0/ (3/5-hop sphinx, 15 MCP)  zoth-civilization-v3.0.0/ (23 pantheon, 157 tests)  zoth-vr-desk-v3.0.0/ (16 quest 3s apps, vps stream v10.0)  hermes-zoth/  fieldkit/',
+    ls: () => 'world-of-zoth.apk  zoth-studio-v2/ (88 tools, 86 unique repos, 45 workstations, 184 routes)  zoth-autobot-v4.2.0/ (:8192, 18 MCP)  zoth-bot-os-v2.1.0/ (:8190)  zothos-v3.4.0/ (444 CLI, 146 tests)  zothos-lite-v1.3.0/ (56 models)  zothnet-v1.3.0/ (3/5-hop sphinx, 15 MCP)  zoth-civilization-v3.0.0/ (23 pantheon, 157 tests)  zoth-vr-desk-v3.0.0/ (16 quest 3s apps, vps stream v10.0)  hermes-zoth/  fieldkit/',
     fx: arg => {
       if (['hybrid', 'braille', 'dither', 'ascii', 'lattice'].includes(arg)) {
         activeFx = arg;
@@ -1675,7 +1715,7 @@
       applyReality(next);
       return 'reality switched to ' + next;
     },
-    zoth: () => 'zoth studio v2: 87 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 85 unique repos, 45 workstations, 178 routes) · autobot v4.2.0 (:8192, 18 mcp) · bot os v2.1.0 (:8190) -> https://zoth.tech',
+    zoth: () => 'zoth studio v2: 88 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 86 unique repos, 45 workstations, 184 routes) · autobot v4.2.0 (:8192, 18 mcp) · bot os v2.1.0 (:8190) -> https://zoth.tech',
     autobot: () => 'zoth autobot v4.2.0 (:8192) + zoth bot os v2.1.0 (:8190): native agy/hermes/muse auto-routing, bot fleet studio, workspace auto-harvest, corpus backfill, single-bot export/import/clone, 60fps showreel, /showcase & 18 mcp tools -> https://zoth.tech/tools/zoth-autobot',
     zothos: () => 'zothos v3.4.0 (zothos-3.4-amd64.iso): debian 13 · kde plasma 6 · 444 chroot cli binaries · 146 tests · zoth-vps v2.6 · zoth-sandbox · zothnet-tor-mode -> https://zoth.tech/os',
     lite: () => 'zothos-lite v1.3.0: dual-boot sandbox & zothnet privacy edition · volatile ram ed25519/x25519 .zoth rotation · 3/5-hop sphinx + chaff toggle · 56 curated models across 8 providers -> https://zoth.tech/lite',
