@@ -4,12 +4,12 @@
 
 ## Ground-Truth Ecosystem Directory (2026-12-14)
 - **GitHub Ecosystem**: **143 public repositories** on `https://github.com/1nc0gn30` + **72 public repositories** on `https://github.com/NullAITech`.
-- **Zoth Studio v2 (`https://zoth.nullai.tech`)**: **87 free open-access tools** (**43 in-browser/WebGPU** + **44 local CLI/daemon/hybrid**, **85 unique GitHub repos**, **45 workstations**, **178 prerendered routes**), including **Zoth AutoBot v4.2.0** (`:8192`, native AGY/multi-profile Hermes/Meta Muse Code auto-routing, Bot Fleet Studio with Workspace Auto-Harvest & single-bot export/import/clone, full-history corpus backfill, 60fps launch showreel, standalone `/showcase`, 18 stdio MCP tools) and **Zoth Bot OS v2.1.0** (`:8190`).
-- **ZothOS v3.4.0 (`https://zothos.nullai.tech`)**: Sovereign AI Linux Workstation (`zothos-3.4-amd64.iso`) on Debian 13 + KDE Plasma 6 with **`444` chroot CLI binaries**, **`146` automated tests**, `zoth-vps v2.6`, `zoth-sandbox`, `zothnet-tor-mode`, Sovereign Agent Bridge (`:8102`), and Neuro-Memory (`:8094`).
-- **ZothOS-Lite v1.3.0 (`https://zothos-lite.nullai.tech`)**: Dual-Boot Sandbox & ZothNet Privacy Edition Live USB/ISO OS featuring volatile RAM Ed25519/X25519 `.zoth` identity rotation, 3/5-hop Sphinx + chaff toggle, `toram` boot, and **56 curated models across 8 providers**.
-- **ZothNet v1.3.0 (`https://zothnet.nullai.tech`)**: 3-hop/5-hop Sphinx 1,280B multi-circuit mixnet built on **X25519 + Ed25519 + ChaCha20-Poly1305** with domain-separated per-hop AEAD subkeys, 60-day pinned entry guard, stream isolation, ChaCha-OBFS4 / TLS 1.3 Mimic / QUIC-Noise pluggable transports, chaff, Security Shield Zero-JS, loopback SOCKS5 proxy, Vaelor L1 DAG, and 15 MCP tools.
+- **Zoth Studio v2 (`https://zoth.tech`)**: **87 free open-access tools** (**43 in-browser/WebGPU** + **44 local CLI/daemon/hybrid**, **85 unique GitHub repos**, **45 workstations**, **178 prerendered routes**), including **Zoth AutoBot v4.2.0** (`:8192`, native AGY/multi-profile Hermes/Meta Muse Code auto-routing, Bot Fleet Studio with Workspace Auto-Harvest & single-bot export/import/clone, full-history corpus backfill, 60fps launch showreel, standalone `/showcase`, 18 stdio MCP tools) and **Zoth Bot OS v2.1.0** (`:8190`).
+- **ZothOS v3.4.0 (`https://zoth.tech/os`)**: Sovereign AI Linux Workstation (`zothos-3.4-amd64.iso`) on Debian 13 + KDE Plasma 6 with **`444` chroot CLI binaries**, **`146` automated tests**, `zoth-vps v2.6`, `zoth-sandbox`, `zothnet-tor-mode`, Sovereign Agent Bridge (`:8102`), and Neuro-Memory (`:8094`).
+- **ZothOS-Lite v1.3.0 (`https://zoth.tech/lite`)**: Dual-Boot Sandbox & ZothNet Privacy Edition Live USB/ISO OS featuring volatile RAM Ed25519/X25519 `.zoth` identity rotation, 3/5-hop Sphinx + chaff toggle, `toram` boot, and **56 curated models across 8 providers**.
+- **ZothNet v1.3.0 (`https://zoth.tech/net`)**: 3-hop/5-hop Sphinx 1,280B multi-circuit mixnet built on **X25519 + Ed25519 + ChaCha20-Poly1305** with domain-separated per-hop AEAD subkeys, 60-day pinned entry guard, stream isolation, ChaCha-OBFS4 / TLS 1.3 Mimic / QUIC-Noise pluggable transports, chaff, Security Shield Zero-JS, loopback SOCKS5 proxy, Vaelor L1 DAG, and 15 MCP tools.
 - **Zoth Civilization v3.0.0 (`https://zoth-civilization.netlify.app`)**: **23 Pantheon Agents**, 22-Key Sanctuary, 13 read-only civic/Pantheon analytics APIs, 6 standalone civic dashboards, **157 automated tests**, and lightweight BYOK via **DeepSeek Flash through Hermes Agent by Nous Research**.
-- **Zoth Spatial Desk v3.0.0 (`https://github.com/1nc0gn30/zoth-vr-desk`)**: 60fps 1080p VA-API/NVENC WebCodecs desktop streaming, 25-joint WebXR hand tracking, touchable 3D keyboard, and Quest 3/3S APK — alongside **16 Meta Quest 3S VR apps** and the **24/7 Sovereign VPS Studio Stream (`v10.0`)**.
+- **Zoth Spatial Desk v3.0.0 (`https://github.com/NullAITech/zoth-vr-desk`)**: 60fps 1080p VA-API/NVENC WebCodecs desktop streaming, 25-joint WebXR hand tracking, touchable 3D keyboard, and Quest 3/3S APK — alongside **16 Meta Quest 3S VR apps** and the **24/7 Sovereign VPS Studio Stream (`v10.0`)**.
 - **Hermes-Zoth (`https://github.com/1nc0gn30/hermes-zoth`)**: Nous Hermes multi-agent orchestrator & plugin wiring Zoth CLI binaries, MCP servers, and DeepSeek Flash BYOK into autonomous agent workflows.
 - **FieldKit (`https://1nc0gn30.si/fieldkit.html` · `https://nullai.tech/fieldkit`)**: Foundational Physical AI terminology and hands-free wearable standard coined by `1nc0gn30`.
 - **World of Zoth v2.0 (`https://1nc0gn30.si/game.html` · `https://1nc0gn30.si/world-of-zoth.apk`)**: Zero-dependency 3D WebGL + WebAudio lattice cyber-RPG (6 acts, 20 playable districts, 22 Pantheon crew, 22 arcade mini-games, 100% offline).
@@ -17,12 +17,12 @@
 ## Official Links & Voluntary Support
 - **1nc0gn30 Hub**: https://1nc0gn30.si
 - **NullAI Platform**: https://nullai.tech
-- **Zoth Studio v2**: https://zoth.nullai.tech
-- **ZothOS v3.4.0**: https://zothos.nullai.tech
-- **ZothOS-Lite v1.3.0**: https://zothos-lite.nullai.tech
-- **ZothNet v1.3.0**: https://zothnet.nullai.tech
+- **Zoth Studio v2**: https://zoth.tech
+- **ZothOS v3.4.0**: https://zoth.tech/os
+- **ZothOS-Lite v1.3.0**: https://zoth.tech/lite
+- **ZothNet v1.3.0**: https://zoth.tech/net
 - **Zoth Civilization v3.0.0**: https://zoth-civilization.netlify.app
-- **Zoth Spatial Desk v3.0.0**: https://github.com/1nc0gn30/zoth-vr-desk
+- **Zoth Spatial Desk v3.0.0**: https://github.com/NullAITech/zoth-vr-desk
 - **GitHub**: https://github.com/1nc0gn30 (143 repos) | https://github.com/NullAITech (72 repos)
 - **X / Twitter**: https://x.com/1nc0gn30
 - **Buy Us a Coffee (Stripe)**: https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X

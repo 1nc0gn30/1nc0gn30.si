@@ -1447,7 +1447,7 @@
           <p>No featured workstation matched "<strong>${q.replace(/[<>&"]/g, '')}</strong>" — search all 87 tools directly in Zoth Studio v2.</p>
           <div class="tool-empty-actions">
             <button type="button" class="chip" id="resetToolSearchBtn">reset filter</button>
-            <a class="btn ghost-gold" href="https://zoth.nullai.tech">Open All 87 Tools →</a>
+            <a class="btn ghost-gold" href="https://zoth.tech">Open All 87 Tools →</a>
           </div>
         </div>
       `;
@@ -1472,9 +1472,9 @@
           <p>${desc}</p>
         </div>
         <div class="tool-foot">
-          <a href="https://zoth.nullai.tech/tools/${id}">Open Studio →</a>
+          <a href="https://zoth.tech/tools/${id}">Open Studio →</a>
           <div class="tool-foot-meta">
-            <button type="button" class="tool-copy-btn" data-tool-copy="https://zoth.nullai.tech/tools/${id}" title="Copy direct tool URL">copy url</button>
+            <button type="button" class="tool-copy-btn" data-tool-copy="https://zoth.tech/tools/${id}" title="Copy direct tool URL">copy url</button>
             <a class="repo-link" href="https://github.com/1nc0gn30/${repo}">github ↗</a>
           </div>
         </div>
@@ -1675,17 +1675,17 @@
       applyReality(next);
       return 'reality switched to ' + next;
     },
-    zoth: () => 'zoth studio v2: 87 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 85 unique repos, 45 workstations, 178 routes) · autobot v4.2.0 (:8192, 18 mcp) · bot os v2.1.0 (:8190) -> https://zoth.nullai.tech',
-    autobot: () => 'zoth autobot v4.2.0 (:8192) + zoth bot os v2.1.0 (:8190): native agy/hermes/muse auto-routing, bot fleet studio, workspace auto-harvest, corpus backfill, single-bot export/import/clone, 60fps showreel, /showcase & 18 mcp tools -> https://zoth.nullai.tech/tools/zoth-autobot',
-    zothos: () => 'zothos v3.4.0 (zothos-3.4-amd64.iso): debian 13 · kde plasma 6 · 444 chroot cli binaries · 146 tests · zoth-vps v2.6 · zoth-sandbox · zothnet-tor-mode -> https://zothos.nullai.tech',
-    lite: () => 'zothos-lite v1.3.0: dual-boot sandbox & zothnet privacy edition · volatile ram ed25519/x25519 .zoth rotation · 3/5-hop sphinx + chaff toggle · 56 curated models across 8 providers -> https://zothos-lite.nullai.tech',
+    zoth: () => 'zoth studio v2: 87 free tools (43 in-browser/webgpu + 44 cli/daemon/hybrid, 85 unique repos, 45 workstations, 178 routes) · autobot v4.2.0 (:8192, 18 mcp) · bot os v2.1.0 (:8190) -> https://zoth.tech',
+    autobot: () => 'zoth autobot v4.2.0 (:8192) + zoth bot os v2.1.0 (:8190): native agy/hermes/muse auto-routing, bot fleet studio, workspace auto-harvest, corpus backfill, single-bot export/import/clone, 60fps showreel, /showcase & 18 mcp tools -> https://zoth.tech/tools/zoth-autobot',
+    zothos: () => 'zothos v3.4.0 (zothos-3.4-amd64.iso): debian 13 · kde plasma 6 · 444 chroot cli binaries · 146 tests · zoth-vps v2.6 · zoth-sandbox · zothnet-tor-mode -> https://zoth.tech/os',
+    lite: () => 'zothos-lite v1.3.0: dual-boot sandbox & zothnet privacy edition · volatile ram ed25519/x25519 .zoth rotation · 3/5-hop sphinx + chaff toggle · 56 curated models across 8 providers -> https://zoth.tech/lite',
     civ: () => 'zoth civilization v3.0.0: 23 pantheon agents · 22-key sanctuary · 13 civic/pantheon analytics apis · 6 standalone civic dashboards · 157 tests -> https://zoth-civilization.netlify.app',
-    zothnet: () => 'zothnet v1.3.0: 3/5-hop sphinx 1,280b mixnet (x25519 + ed25519 + chacha20-poly1305 per-hop aead subkeys) · 60d pinned guard · stream isolation · obfs4/tls1.3-mimic/quic-noise · chaff · zero-js shield · loopback socks5 · vaelor l1 dag · 15 mcp tools -> https://zothnet.nullai.tech',
-    spatial: () => 'zoth spatial desk v3.0.0: 60fps 1080p va-api/nvenc webcodecs · 25-joint webxr hands · touchable 3d keyboard · quest 3/3s apk + 16 quest 3s vr apps + 24/7 vps studio stream v10.0 -> https://github.com/1nc0gn30/zoth-vr-desk',
+    zothnet: () => 'zothnet v1.3.0: 3/5-hop sphinx 1,280b mixnet (x25519 + ed25519 + chacha20-poly1305 per-hop aead subkeys) · 60d pinned guard · stream isolation · obfs4/tls1.3-mimic/quic-noise · chaff · zero-js shield · loopback socks5 · vaelor l1 dag · 15 mcp tools -> https://zoth.tech/net',
+    spatial: () => 'zoth spatial desk v3.0.0: 60fps 1080p va-api/nvenc webcodecs · 25-joint webxr hands · touchable 3d keyboard · quest 3/3s apk + 16 quest 3s vr apps + 24/7 vps studio stream v10.0 -> https://github.com/NullAITech/zoth-vr-desk',
     hermes: () => 'hermes-zoth: git clone https://github.com/1nc0gn30/hermes-zoth && cd hermes-zoth && ./install.sh',
     fieldkit: () => 'fieldkit: physical ai & smart-glasses standard coined by 1nc0gn30 -> /fieldkit.html',
     nullai: () => 'https://nullai.tech · NullAI Platform · 143 (1nc0gn30) + 72 (NullAITech) public GitHub repos.',
-    links: () => 'x.com/1nc0gn30 · github.com/1nc0gn30 (143) · github.com/NullAITech (72) · nullai.tech · zoth.nullai.tech · zothos.nullai.tech · zothos-lite.nullai.tech · zothnet.nullai.tech',
+    links: () => 'x.com/1nc0gn30 · github.com/1nc0gn30 (143) · github.com/NullAITech (72) · nullai.tech · zoth.tech · zoth.tech/os · zoth.tech/lite · zoth.tech/net',
     tip: () => 'stripe: https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X · sol: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK',
     sudo: () => 'nice try.',
     clear: () => { if (out) out.textContent = ''; return null; },
