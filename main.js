@@ -1489,13 +1489,17 @@
     'polyglot-framework-exporter',
     'promptmaster-studio',
     'pwa-manifest-builder',
+    'reality-shader-forge',
     'regex-droid-builder',
+    'robots-txt-auditor',
     'schema-illustrator-studio',
     'subsweep-lead-scanner',
     'ufo-sacred-geometry',
     'vector-search-engine',
     'vision-gesture-control',
     'web-security-guard',
+    'webmcp-protocol-inspector',
+    'yara-sigma-forge',
     'zoth-webgen'
   ]);
   function toolRepoUrl(repo) {
