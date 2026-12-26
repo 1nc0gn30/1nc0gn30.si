@@ -1,8 +1,11 @@
 /* =====================================================================
  * Universal Accessibility & Top-30 Languages Engine (WCAG 2.2 AA/AAA)
- * Zero dependencies · Zero third-party tracking · CSP 'self' compliant
+ * Zero floating buttons — launcher lives cleanly inside <footer>.
+ * Real full-page in-place translation via Google Translate Element
+ * (loaded strictly on demand when a non-English language is selected).
  * Supports:
  *   - Top 30 world languages with native autonyms & automatic RTL layout
+ *   - Full-page live DOM translation (Google Translate Element + googtrans)
  *   - Blind & low-vision: skip links, Web Speech read-aloud, live ARIA,
  *     keyboard shortcuts (Alt+A / Alt+R / Alt+S / Esc), focus trap,
  *     semantic landmark & alt/label hygiene, screen-reader art cleanup
@@ -18,7 +21,8 @@
   if (window.__UA11Y_LOADED__) return;
   window.__UA11Y_LOADED__ = true;
 
-  var STORAGE_KEY = 'ua11y_prefs_v1';
+  var STORAGE_KEY = 'ua11y_prefs_v2';
+  var LEGACY_STORAGE_KEY = 'ua11y_prefs_v1';
 
   // Top 30 global languages (covering >80% of online speakers)
   // Format: [code, autonym, englishName, dir, ttsLang]
@@ -55,73 +59,56 @@
     ['sv', 'Svenska', 'Swedish', 'ltr', 'sv-SE']
   ];
 
-  // Compact UI & Navigation Dictionary (30 languages)
-  // Keys: [a11y, subtitle, skipMain, skipNav, openPanel, tabLang, tabAccess, tabKeys,
-  //        readPage, pause, stop, reset, close, searchLang, fullTranslate, on, off]
-  var UI_I18N = {
-    'en': ['Accessibility & Language', '30 languages · Screen reader · WCAG 2.2 AAA', 'Skip to main content', 'Skip to navigation', 'Accessibility', 'Languages', 'Accessibility', 'Shortcuts', 'Read page aloud', 'Pause', 'Stop', 'Reset all', 'Close', 'Filter 30 languages…', 'Full-page translate ↗', 'ON', 'OFF'],
-    'zh': ['无障碍与语言', '30 种语言 · 屏幕阅读器 · WCAG 2.2 AAA', '跳转到主要内容', '跳转到导航', '无障碍', '语言', '无障碍', '快捷键', '朗读页面', '暂停', '停止', '全部重置', '关闭', '搜索 30 种语言…', '整页翻译 ↗', '开', '关'],
-    'zh-TW': ['無障礙與語言', '30 種語言 · 螢幕閱讀器 · WCAG 2.2 AAA', '跳至主要內容', '跳至導覽', '無障礙', '語言', '無障礙', '快捷鍵', '朗讀頁面', '暫停', '停止', '全部重設', '關閉', '搜尋 30 種語言…', '整頁翻譯 ↗', '開', '關'],
-    'es': ['Accesibilidad e idioma', '30 idiomas · Lector de pantalla · WCAG 2.2 AAA', 'Saltar al contenido principal', 'Saltar a la navegación', 'Accesibilidad', 'Idiomas', 'Accesibilidad', 'Atajos', 'Leer página en voz alta', 'Pausar', 'Detener', 'Restablecer', 'Cerrar', 'Buscar entre 30 idiomas…', 'Traducir página completa ↗', 'ON', 'OFF'],
-    'hi': ['सुगम्यता और भाषा', '30 भाषाएँ · स्क्रीन रीडर · WCAG 2.2 AAA', 'मुख्य सामग्री पर जाएँ', 'नेविगेशन पर जाएँ', 'सुगम्यता', 'भाषाएँ', 'सुगम्यता', 'शॉर्टकट', 'पेज पढ़कर सुनाएँ', 'रोकें', 'बंद करें', 'रीसेट करें', 'बंद करें', '30 भाषाएँ खोजें…', 'पूरा पेज अनुवाद करें ↗', 'चालू', 'बंद'],
-    'ar': ['إمكانية الوصول واللغة', '30 لغة · قارئ الشاشة · WCAG 2.2 AAA', 'انتقل إلى المحتوى الرئيسي', 'انتقل إلى التنقل', 'الوصول', 'اللغات', 'الوصول', 'اختصارات', 'قراءة الصفحة بصوت عالٍ', 'إيقاف مؤقت', 'إيقاف', 'إعادة ضبط', 'إغلاق', 'ابحث في 30 لغة…', 'ترجمة الصفحة كاملة ↗', 'مفعّل', 'متوقف'],
-    'bn': ['অ্যাক্সেসিবিলিটি ও ভাষা', '৩০টি ভাষা · স্ক্রিন রিডার · WCAG 2.2 AAA', 'মূল বিষয়বস্তুতে যান', 'নেভিগেশনে যান', 'অ্যাক্সেসিবিলিটি', 'ভাষা', 'সহায়কতা', 'শর্টকাট', 'পৃষ্ঠাটি পড়ে শোনান', 'বিরতি', 'থামান', 'রিসেট করুন', 'বন্ধ করুন', '৩০টি ভাষা খুঁজুন…', 'পুরো পৃষ্ঠা অনুবাদ ↗', 'চালু', 'বন্ধ'],
-    'pt': ['Acessibilidade e idioma', '30 idiomas · Leitor de tela · WCAG 2.2 AAA', 'Pular para o conteúdo principal', 'Pular para a navegação', 'Acessibilidade', 'Idiomas', 'Acessibilidade', 'Atalhos', 'Ler página em voz alta', 'Pausar', 'Parar', 'Redefinir', 'Fechar', 'Filtrar 30 idiomas…', 'Traduzir página inteira ↗', 'ON', 'OFF'],
-    'ru': ['Доступность и язык', '30 языков · Экранный диктор · WCAG 2.2 AAA', 'Перейти к основному содержимому', 'Перейти к навигации', 'Доступность', 'Языки', 'Доступность', 'Клавиши', 'Читать страницу вслух', 'Пауза', 'Стоп', 'Сбросить всё', 'Закрыть', 'Поиск среди 30 языков…', 'Перевести всю страницу ↗', 'ВКЛ', 'ВЫКЛ'],
-    'ja': ['アクセシビリティと言語', '30言語 · スクリーンリーダー · WCAG 2.2 AAA', 'メインコンテンツへスキップ', 'ナビゲーションへスキップ', '支援設定', '言語', '支援設定', '操作キー', 'ページを読み上げる', '一時停止', '停止', 'すべてリセット', '閉じる', '30言語から検索…', 'ページ全体を翻訳 ↗', 'ON', 'OFF'],
-    'pa': ['ਪਹੁੰਚਯੋਗਤਾ ਅਤੇ ਭਾਸ਼ਾ', '30 ਭਾਸ਼ਾਵਾਂ · ਸਕ੍ਰੀਨ ਰੀਡਰ · WCAG 2.2 AAA', 'ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ', 'ਨੈਵੀਗੇਸ਼ਨ ਤੇ ਜਾਓ', 'ਪਹੁੰਚਯੋਗਤਾ', 'ਭਾਸ਼ਾਵਾਂ', 'ਪਹੁੰਚਯੋਗਤਾ', 'ਸ਼ਾਰਟਕੱਟ', 'ਪੰਨਾ ਉੱਚੀ ਪੜ੍ਹੋ', 'ਰੋਕੋ', 'ਬੰਦ ਕਰੋ', 'ਰੀਸੈੱਟ', 'ਬੰਦ ਕਰੋ', '30 ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ…', 'ਪੂਰਾ ਪੰਨਾ ਅਨੁਵਾਦ ↗', 'ਚਾਲੂ', 'ਬੰਦ'],
-    'de': ['Barrierefreiheit & Sprache', '30 Sprachen · Screenreader · WCAG 2.2 AAA', 'Zum Hauptinhalt springen', 'Zur Navigation springen', 'Barrierefrei', 'Sprachen', 'Barrierefrei', 'Tastenkürzel', 'Seite vorlesen', 'Pause', 'Stopp', 'Zurücksetzen', 'Schließen', '30 Sprachen filtern…', 'Ganze Seite übersetzen ↗', 'AN', 'AUS'],
-    'jv': ['Aksesibilitas & Basa', '30 basa · Pamaos layar · WCAG 2.2 AAA', 'Langsung menyang isi utama', 'Langsung menyang navigasi', 'Aksesibilitas', 'Basa', 'Aksesibilitas', 'Pintasan', 'Waca kaca kanthi swara', 'Leren', 'Mandheg', 'Reset kabeh', 'Tutup', 'Golek 30 basa…', 'Terjemahake kaca ↗', 'ON', 'OFF'],
-    'ko': ['접근성 및 언어', '30개 언어 · 스크린 리더 · WCAG 2.2 AAA', '본문으로 건너뛰기', '내비게이션으로 건너뛰기', '접근성', '언어', '접근성', '단축키', '페이지 읽어주기', '일시정지', '중지', '모두 초기화', '닫기', '30개 언어 검색…', '전체 페이지 번역 ↗', '켜짐', '꺼짐'],
-    'fr': ['Accessibilité et langue', '30 langues · Lecteur d’écran · WCAG 2.2 AAA', 'Aller au contenu principal', 'Aller à la navigation', 'Accessibilité', 'Langues', 'Accessibilité', 'Raccourcis', 'Lire la page à haute voix', 'Pause', 'Arrêter', 'Réinitialiser', 'Fermer', 'Filtrer 30 langues…', 'Traduire toute la page ↗', 'ON', 'OFF'],
-    'te': ['యాక్సెసిబిలిటీ & భాష', '30 భాషలు · స్క్రీన్ రీడర్ · WCAG 2.2 AAA', 'ప్రధాన కంటెంట్‌కు వెళ్ళండి', 'నావిగేషన్‌కు వెళ్ళండి', 'యాక్సెసిబిలిటీ', 'భాషలు', 'యాక్సెసిబిలిటీ', 'షార్ట్‌కట్‌లు', 'పేజీని చదివి వినిపించు', 'పాజ్', 'ఆపు', 'రీసెట్ చేయి', 'మూసివేయి', '30 భాషలను శోధించండి…', 'మొత్తం పేజీ అనువదించు ↗', 'ఆన్', 'ఆఫ్'],
-    'vi': ['Trợ năng & Ngôn ngữ', '30 ngôn ngữ · Trình đọc màn hình · WCAG 2.2 AAA', 'Chuyển đến nội dung chính', 'Chuyển đến điều hướng', 'Trợ năng', 'Ngôn ngữ', 'Trợ năng', 'Phím tắt', 'Đọc trang thành tiếng', 'Tạm dừng', 'Dừng', 'Đặt lại tất cả', 'Đóng', 'Tìm 30 ngôn ngữ…', 'Dịch toàn bộ trang ↗', 'BẬT', 'TẮT'],
-    'mr': ['सुलभता आणि भाषा', '30 भाषा · स्क्रीन रीडर · WCAG 2.2 AAA', 'मुख्य मजकुरावर जा', 'नेव्हिगेशनवर जा', 'सुलभता', 'भाषा', 'सुलभता', 'शॉर्टकट', 'पृष्ठ मोठ्याने वाचा', 'थांबवा', 'बंद करा', 'रीसेट करा', 'बंद करा', '30 भाषा शोधा…', 'संपूर्ण पृष्ठ भाषांतर ↗', 'सुरू', 'बंद'],
-    'ta': ['அணுகல்தன்மை & மொழி', '30 மொழிகள் · திரை வாசிப்பான் · WCAG 2.2 AAA', 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்', 'வழிசெலுத்தலுக்குச் செல்லவும்', 'அணுகல்தன்மை', 'மொழிகள்', 'அணுகல்தன்மை', 'குறுக்குவழிகள்', 'பக்கத்தை உரக்கப் படி', 'இடைநிறுத்து', 'நிறுத்து', 'மீட்டமை', 'மூடு', '30 மொழிகளைத் தேடு…', 'முழுப் பக்க மொழிபெயர்ப்பு ↗', 'இயக்கம்', 'நிறுத்தம்'],
-    'tr': ['Erişilebilirlik ve Dil', '30 dil · Ekran okuyucu · WCAG 2.2 AAA', 'Ana içeriğe atla', 'Gezinmeye atla', 'Erişilebilirlik', 'Diller', 'Erişilebilirlik', 'Kısayollar', 'Sayfayı sesli oku', 'Duraklat', 'Durdur', 'Tümünü sıfırla', 'Kapat', '30 dilde ara…', 'Tüm sayfayı çevir ↗', 'AÇIK', 'KAPALI'],
-    'ur': ['رسائی اور زبان', '30 زبانیں · اسکرین ریڈر · WCAG 2.2 AAA', 'مرکزی مواد پر جائیں', 'نیویگیشن پر جائیں', 'رسائی', 'زبانیں', 'رسائی', 'شارٹ کٹس', 'صفحہ بلند آواز میں پڑھیں', 'روکیں', 'بند کریں', 'ری سیٹ کریں', 'بند کریں', '30 زبانیں تلاش کریں…', 'مکمل صفحہ ترجمہ کریں ↗', 'آن', 'آف'],
-    'it': ['Accessibilità e lingua', '30 lingue · Screen reader · WCAG 2.2 AAA', 'Vai al contenuto principale', 'Vai alla navigazione', 'Accessibilità', 'Lingue', 'Accessibilità', 'Scorciatoie', 'Leggi la pagina ad alta voce', 'Pausa', 'Ferma', 'Ripristina tutto', 'Chiudi', 'Filtra 30 lingue…', 'Traduci pagina intera ↗', 'ON', 'OFF'],
-    'th': ['การเข้าถึงและภาษา', '30 ภาษา · โปรแกรมอ่านหน้าจอ · WCAG 2.2 AAA', 'ข้ามไปยังเนื้อหาหลัก', 'ข้ามไปยังเมนูนำทาง', 'การเข้าถึง', 'ภาษา', 'การเข้าถึง', 'คีย์ลัด', 'อ่านออกเสียงหน้านี้', 'หยุดชั่วคราว', 'หยุด', 'รีเซ็ตทั้งหมด', 'ปิด', 'ค้นหา 30 ภาษา…', 'แปลทั้งหน้า ↗', 'เปิด', 'ปิด'],
-    'pl': ['Dostępność i język', '30 języków · Czytnik ekranu · WCAG 2.2 AAA', 'Przejdź do głównej treści', 'Przejdź do nawigacji', 'Dostępność', 'Języki', 'Dostępność', 'Skróty', 'Czytaj stronę na głos', 'Pauza', 'Stop', 'Resetuj wszystko', 'Zamknij', 'Filtruj 30 języków…', 'Przetłumacz całą stronę ↗', 'WŁ', 'WYŁ'],
-    'uk': ['Доступність і мова', '30 мов · Екранний диктор · WCAG 2.2 AAA', 'Перейти до основного вмісту', 'Перейти до навігації', 'Доступність', 'Мови', 'Доступність', 'Клавіші', 'Читати сторінку вголос', 'Пауза', 'Стоп', 'Скинути все', 'Закрити', 'Пошук серед 30 мов…', 'Перекласти всю сторінку ↗', 'УВІМК', 'ВИМК'],
-    'fa': ['دسترسی‌پذیری و زبان', '۳۰ زبان · صفحه‌خوان · WCAG 2.2 AAA', 'پرش به محتوای اصلی', 'پرش به ناوبری', 'دسترسی‌پذیری', 'زبان‌ها', 'دسترسی‌پذیری', 'میان‌برها', 'خواندن صفحه با صدای بلند', 'مکث', 'توقف', 'بازنشانی همه', 'بستن', 'جستجو در ۳۰ زبان…', 'ترجمه کامل صفحه ↗', 'روشن', 'خاموش'],
-    'id': ['Aksesibilitas & Bahasa', '30 bahasa · Pembaca layar · WCAG 2.2 AAA', 'Lewati ke konten utama', 'Lewati ke navigasi', 'Aksesibilitas', 'Bahasa', 'Aksesibilitas', 'Pintasan', 'Bacakan halaman', 'Jeda', 'Berhenti', 'Atur ulang', 'Tutup', 'Cari 30 bahasa…', 'Terjemahkan seluruh halaman ↗', 'ON', 'OFF'],
-    'nl': ['Toegankelijkheid & Taal', '30 talen · Schermlezer · WCAG 2.2 AAA', 'Ga naar hoofdinhoud', 'Ga naar navigatie', 'Toegankelijk', 'Talen', 'Toegankelijk', 'Sneltoetsen', 'Lees pagina voor', 'Pauze', 'Stop', 'Alles resetten', 'Sluiten', 'Filter 30 talen…', 'Volledige pagina vertalen ↗', 'AAN', 'UIT'],
-    'he': ['נגישות ושפה', '30 שפות · קורא מסך · WCAG 2.2 AAA', 'דלג לתוכן הראשי', 'דלג לניווט', 'נגישות', 'שפות', 'נגישות', 'קיצורים', 'קריאת העמוד בקול', 'השהה', 'עצור', 'איפוס הכל', 'סגור', 'חפש ב-30 שפות…', 'תרגם את כל העמוד ↗', 'פעיל', 'כבוי'],
-    'sv': ['Tillgänglighet & Språk', '30 språk · Skärmläsare · WCAG 2.2 AAA', 'Hoppa till huvudinnehåll', 'Hoppa till navigering', 'Tillgänglig', 'Språk', 'Tillgänglig', 'Genvägar', 'Läs upp sidan', 'Pausa', 'Stoppa', 'Återställ allt', 'Stäng', 'Filtrera 30 språk…', 'Översätt hela sidan ↗', 'PÅ', 'AV']
+  // Google Translate code overrides
+  var GT_CODE_MAP = {
+    'zh': 'zh-CN',
+    'zh-TW': 'zh-TW',
+    'jv': 'jw'
   };
 
-  // Common site navigation & CTA phrase translations (lossless reversible DOM pass)
-  var NAV_I18N = {
-    'zh': { 'Home': '首页', 'Tools': '工具', 'Projects': '项目', 'Docs': '文档', 'About': '关于', 'Contact': '联系', 'Search': '搜索', 'Services': '服务', 'Builds': '作品', 'Builds / Tools': '作品/工具', 'Back': '返回', 'Close': '关闭', 'Menu': '菜单', 'Support': '支持', 'Privacy': '隐私', 'Open': '打开', 'Live': '在线' },
-    'zh-TW': { 'Home': '首頁', 'Tools': '工具', 'Projects': '專案', 'Docs': '文件', 'About': '關於', 'Contact': '聯絡', 'Search': '搜尋', 'Services': '服務', 'Builds': '作品', 'Back': '返回', 'Close': '關閉', 'Menu': '選單', 'Support': '支援', 'Privacy': '隱私' },
-    'es': { 'Home': 'Inicio', 'Tools': 'Herramientas', 'Projects': 'Proyectos', 'Docs': 'Documentación', 'About': 'Acerca de', 'Contact': 'Contacto', 'Search': 'Buscar', 'Services': 'Servicios', 'Builds': 'Proyectos', 'Back': 'Atrás', 'Close': 'Cerrar', 'Menu': 'Menú', 'Support': 'Apoyar', 'Privacy': 'Privacidad' },
-    'hi': { 'Home': 'होम', 'Tools': 'टूल्स', 'Projects': 'प्रोजेक्ट्स', 'Docs': 'दस्तावेज़', 'About': 'परिचय', 'Contact': 'संपर्क', 'Search': 'खोजें', 'Services': 'सेवाएँ', 'Builds': 'निर्माण', 'Back': 'वापस', 'Close': 'बंद करें', 'Menu': 'मेनू', 'Support': 'सहयोग', 'Privacy': 'गोपनीयता' },
-    'ar': { 'Home': 'الرئيسية', 'Tools': 'الأدوات', 'Projects': 'المشاريع', 'Docs': 'التوثيق', 'About': 'حول', 'Contact': 'تواصل', 'Search': 'بحث', 'Services': 'الخدمات', 'Builds': 'الأعمال', 'Back': 'رجوع', 'Close': 'إغلاق', 'Menu': 'القائمة', 'Support': 'دعم', 'Privacy': 'الخصوصية' },
-    'bn': { 'Home': 'হোম', 'Tools': 'টুলস', 'Projects': 'প্রজেক্ট', 'Docs': 'ডক্স', 'About': 'সম্পর্কে', 'Contact': 'যোগাযোগ', 'Search': 'খুঁজুন', 'Services': 'সেবা', 'Menu': 'মেনু', 'Support': 'সহায়তা', 'Privacy': 'গোপনীয়তা' },
-    'pt': { 'Home': 'Início', 'Tools': 'Ferramentas', 'Projects': 'Projetos', 'Docs': 'Documentação', 'About': 'Sobre', 'Contact': 'Contato', 'Search': 'Buscar', 'Services': 'Serviços', 'Builds': 'Projetos', 'Back': 'Voltar', 'Close': 'Fechar', 'Menu': 'Menu', 'Support': 'Apoiar', 'Privacy': 'Privacidade' },
-    'ru': { 'Home': 'Главная', 'Tools': 'Инструменты', 'Projects': 'Проекты', 'Docs': 'Документация', 'About': 'О нас', 'Contact': 'Контакты', 'Search': 'Поиск', 'Services': 'Услуги', 'Builds': 'Сборки', 'Back': 'Назад', 'Close': 'Закрыть', 'Menu': 'Меню', 'Support': 'Поддержка', 'Privacy': 'Конфиденциальность' },
-    'ja': { 'Home': 'ホーム', 'Tools': 'ツール', 'Projects': 'プロジェクト', 'Docs': 'ドキュメント', 'About': '概要', 'Contact': 'お問い合わせ', 'Search': '検索', 'Services': 'サービス', 'Builds': 'ビルド', 'Back': '戻る', 'Close': '閉じる', 'Menu': 'メニュー', 'Support': '支援', 'Privacy': 'プライバシー' },
-    'pa': { 'Home': 'ਹੋਮ', 'Tools': 'ਟੂਲਜ਼', 'Projects': 'ਪ੍ਰੋਜੈਕਟ', 'Docs': 'ਦਸਤਾਵੇਜ਼', 'About': 'ਬਾਰੇ', 'Contact': 'ਸੰਪਰਕ', 'Search': 'ਖੋਜ', 'Services': 'ਸੇਵਾਵਾਂ', 'Menu': 'ਮੀਨੂ', 'Privacy': 'ਗੋਪਨੀਯਤਾ' },
-    'de': { 'Home': 'Start', 'Tools': 'Werkzeuge', 'Projects': 'Projekte', 'Docs': 'Doku', 'About': 'Über', 'Contact': 'Kontakt', 'Search': 'Suche', 'Services': 'Leistungen', 'Builds': 'Projekte', 'Back': 'Zurück', 'Close': 'Schließen', 'Menu': 'Menü', 'Support': 'Support', 'Privacy': 'Datenschutz' },
-    'jv': { 'Home': 'Beranda', 'Tools': 'Piranti', 'Projects': 'Proyek', 'Docs': 'Dhokumen', 'About': 'Babagan', 'Contact': 'Kontak', 'Search': 'Golek', 'Services': 'Layanan', 'Menu': 'Menu' },
-    'ko': { 'Home': '홈', 'Tools': '도구', 'Projects': '프로젝트', 'Docs': '문서', 'About': '소개', 'Contact': '문의', 'Search': '검색', 'Services': '서비스', 'Builds': '빌드', 'Back': '뒤로', 'Close': '닫기', 'Menu': '메뉴', 'Support': '후원', 'Privacy': '개인정보' },
-    'fr': { 'Home': 'Accueil', 'Tools': 'Outils', 'Projects': 'Projets', 'Docs': 'Docs', 'About': 'À propos', 'Contact': 'Contact', 'Search': 'Rechercher', 'Services': 'Services', 'Builds': 'Projets', 'Back': 'Retour', 'Close': 'Fermer', 'Menu': 'Menu', 'Support': 'Soutenir', 'Privacy': 'Confidentialité' },
-    'te': { 'Home': 'హోమ్', 'Tools': 'టూల్స్', 'Projects': 'ప్రాజెక్ట్స్', 'Docs': 'డాక్స్', 'About': 'గురించి', 'Contact': 'సంప్రదించండి', 'Search': 'శోధించు', 'Services': 'సేవలు', 'Menu': 'మెనూ' },
-    'vi': { 'Home': 'Trang chủ', 'Tools': 'Công cụ', 'Projects': 'Dự án', 'Docs': 'Tài liệu', 'About': 'Giới thiệu', 'Contact': 'Liên hệ', 'Search': 'Tìm kiếm', 'Services': 'Dịch vụ', 'Builds': 'Bản dựng', 'Back': 'Quay lại', 'Close': 'Đóng', 'Menu': 'Menu', 'Support': 'Ủng hộ', 'Privacy': 'Quyền riêng tư' },
-    'mr': { 'Home': 'होम', 'Tools': 'साधने', 'Projects': 'प्रकल्प', 'Docs': 'दस्तऐवज', 'About': 'बद्दल', 'Contact': 'संपर्क', 'Search': 'शोधा', 'Services': 'सेवा', 'Menu': 'मेनू' },
-    'ta': { 'Home': 'முகப்பு', 'Tools': 'கருவிகள்', 'Projects': 'திட்டங்கள்', 'Docs': 'ஆவணங்கள்', 'About': 'பற்றி', 'Contact': 'தொடர்பு', 'Search': 'தேடு', 'Services': 'சேவைகள்', 'Menu': 'பட்டியல்' },
-    'tr': { 'Home': 'Ana Sayfa', 'Tools': 'Araçlar', 'Projects': 'Projeler', 'Docs': 'Belgeler', 'About': 'Hakkında', 'Contact': 'İletişim', 'Search': 'Ara', 'Services': 'Hizmetler', 'Builds': 'Projeler', 'Back': 'Geri', 'Close': 'Kapat', 'Menu': 'Menü', 'Support': 'Destek', 'Privacy': 'Gizlilik' },
-    'ur': { 'Home': 'ہوم', 'Tools': 'ٹولز', 'Projects': 'منصوبے', 'Docs': 'دستاویزات', 'About': 'تعارف', 'Contact': 'رابطہ', 'Search': 'تلاش', 'Services': 'خدمات', 'Menu': 'مینو', 'Privacy': 'رازداری' },
-    'it': { 'Home': 'Home', 'Tools': 'Strumenti', 'Projects': 'Progetti', 'Docs': 'Documenti', 'About': 'Info', 'Contact': 'Contatti', 'Search': 'Cerca', 'Services': 'Servizi', 'Builds': 'Progetti', 'Back': 'Indietro', 'Close': 'Chiudi', 'Menu': 'Menu', 'Support': 'Supporta', 'Privacy': 'Privacy' },
-    'th': { 'Home': 'หน้าแรก', 'Tools': 'เครื่องมือ', 'Projects': 'โปรเจกต์', 'Docs': 'เอกสาร', 'About': 'เกี่ยวกับ', 'Contact': 'ติดต่อ', 'Search': 'ค้นหา', 'Services': 'บริการ', 'Menu': 'เมนู', 'Privacy': 'ความเป็นส่วนตัว' },
-    'pl': { 'Home': 'Start', 'Tools': 'Narzędzia', 'Projects': 'Projekty', 'Docs': 'Dokumentacja', 'About': 'O nas', 'Contact': 'Kontakt', 'Search': 'Szukaj', 'Services': 'Usługi', 'Builds': 'Projekty', 'Back': 'Wstecz', 'Close': 'Zamknij', 'Menu': 'Menu', 'Support': 'Wsparcie', 'Privacy': 'Prywatność' },
-    'uk': { 'Home': 'Головна', 'Tools': 'Інструменти', 'Projects': 'Проєкти', 'Docs': 'Документація', 'About': 'Про нас', 'Contact': 'Контакти', 'Search': 'Пошук', 'Services': 'Послуги', 'Builds': 'Проєкти', 'Back': 'Назад', 'Close': 'Закрити', 'Menu': 'Меню', 'Support': 'Підтримка', 'Privacy': 'Конфіденційність' },
-    'fa': { 'Home': 'خانه', 'Tools': 'ابزارها', 'Projects': 'پروژه‌ها', 'Docs': 'مستندات', 'About': 'درباره', 'Contact': 'تماس', 'Search': 'جستجو', 'Services': 'خدمات', 'Menu': 'منو', 'Privacy': 'حریم خصوصی' },
-    'id': { 'Home': 'Beranda', 'Tools': 'Alat', 'Projects': 'Proyek', 'Docs': 'Dokumen', 'About': 'Tentang', 'Contact': 'Kontak', 'Search': 'Cari', 'Services': 'Layanan', 'Builds': 'Proyek', 'Back': 'Kembali', 'Close': 'Tutup', 'Menu': 'Menu', 'Support': 'Dukung', 'Privacy': 'Privasi' },
-    'nl': { 'Home': 'Home', 'Tools': 'Tools', 'Projects': 'Projecten', 'Docs': 'Docs', 'About': 'Over', 'Contact': 'Contact', 'Search': 'Zoeken', 'Services': 'Diensten', 'Builds': 'Projecten', 'Back': 'Terug', 'Close': 'Sluiten', 'Menu': 'Menu', 'Support': 'Steun', 'Privacy': 'Privacy' },
-    'he': { 'Home': 'בית', 'Tools': 'כלים', 'Projects': 'פרויקטים', 'Docs': 'תיעוד', 'About': 'אודות', 'Contact': 'צור קשר', 'Search': 'חיפוש', 'Services': 'שירותים', 'Menu': 'תפריט', 'Privacy': 'פרטיות' },
-    'sv': { 'Home': 'Hem', 'Tools': 'Verktyg', 'Projects': 'Projekt', 'Docs': 'Dokumentation', 'About': 'Om', 'Contact': 'Kontakt', 'Search': 'Sök', 'Services': 'Tjänster', 'Builds': 'Projekt', 'Back': 'Tillbaka', 'Close': 'Stäng', 'Menu': 'Meny', 'Support': 'Stöd', 'Privacy': 'Integritet' }
+  function toGtCode(code) {
+    return GT_CODE_MAP[code] || code;
+  }
+
+  var INCLUDED_GT_LANGS = LANGS
+    .filter(function (l) { return l[0] !== 'en'; })
+    .map(function (l) { return toGtCode(l[0]); })
+    .join(',');
+
+  // Native Studio UI strings (30 languages — drawer stays notranslate so controls stay crisp)
+  // Keys: [a11y, subtitle, skipMain, skipNav, footerBtn, tabLang, tabAccess, tabKeys,
+  //        readPage, pause, stop, reset, close, searchLang, fallbackLink, on, off]
+  var UI_I18N = {
+    'en': ['Accessibility & Language', '30 languages · Full-page translate · WCAG 2.2 AAA', 'Skip to main content', 'Skip to navigation', 'Language & Accessibility', 'Languages', 'Accessibility', 'Shortcuts', 'Read page aloud', 'Pause', 'Stop', 'Reset all', 'Close', 'Filter 30 languages…', 'Open in Google Translate ↗', 'ON', 'OFF'],
+    'zh': ['无障碍与语言', '30 种语言 · 整页翻译 · WCAG 2.2 AAA', '跳转到主要内容', '跳转到导航', '语言与无障碍', '语言', '无障碍', '快捷键', '朗读页面', '暂停', '停止', '全部重置', '关闭', '搜索 30 种语言…', '在 Google 翻译中打开 ↗', '开', '关'],
+    'zh-TW': ['無障礙與語言', '30 種語言 · 整頁翻譯 · WCAG 2.2 AAA', '跳至主要內容', '跳至導覽', '語言與無障礙', '語言', '無障礙', '快捷鍵', '朗讀頁面', '暫停', '停止', '全部重設', '關閉', '搜尋 30 種語言…', '在 Google 翻譯中開啟 ↗', '開', '關'],
+    'es': ['Accesibilidad e idioma', '30 idiomas · Traducción completa · WCAG 2.2 AAA', 'Saltar al contenido principal', 'Saltar a la navegación', 'Idioma y accesibilidad', 'Idiomas', 'Accesibilidad', 'Atajos', 'Leer página en voz alta', 'Pausar', 'Detener', 'Restablecer', 'Cerrar', 'Buscar entre 30 idiomas…', 'Abrir en Google Translate ↗', 'ON', 'OFF'],
+    'hi': ['सुगम्यता और भाषा', '30 भाषाएँ · पूरा पेज अनुवाद · WCAG 2.2 AAA', 'मुख्य सामग्री पर जाएँ', 'नेविगेशन पर जाएँ', 'भाषा और सुगम्यता', 'भाषाएँ', 'सुगम्यता', 'शॉर्टकट', 'पेज पढ़कर सुनाएँ', 'रोकें', 'बंद करें', 'रीसेट करें', 'बंद करें', '30 भाषाएँ खोजें…', 'Google अनुवाद में खोलें ↗', 'चालू', 'बंद'],
+    'ar': ['إمكانية الوصول واللغة', '30 لغة · ترجمة كاملة · WCAG 2.2 AAA', 'انتقل إلى المحتوى الرئيسي', 'انتقل إلى التنقل', 'اللغة وإمكانية الوصول', 'اللغات', 'الوصول', 'اختصارات', 'قراءة الصفحة بصوت عالٍ', 'إيقاف مؤقت', 'إيقاف', 'إعادة ضبط', 'إغلاق', 'ابحث في 30 لغة…', 'افتح في ترجمة Google ↗', 'مفعّل', 'متوقف'],
+    'bn': ['অ্যাক্সেসিবিলিটি ও ভাষা', '৩০টি ভাষা · পুরো পৃষ্ঠা অনুবাদ · WCAG 2.2 AAA', 'মূল বিষয়বস্তুতে যান', 'নেভিগেশনে যান', 'ভাষা ও অ্যাক্সেসিবিলিটি', 'ভাষা', 'সহায়কতা', 'শর্টকাট', 'পৃষ্ঠাটি পড়ে শোনান', 'বিরতি', 'থামান', 'রিসেট করুন', 'বন্ধ করুন', '৩০টি ভাষা খুঁজুন…', 'Google Translate-এ খুলুন ↗', 'চালু', 'বন্ধ'],
+    'pt': ['Acessibilidade e idioma', '30 idiomas · Tradução completa · WCAG 2.2 AAA', 'Pular para o conteúdo principal', 'Pular para a navegação', 'Idioma e acessibilidade', 'Idiomas', 'Acessibilidade', 'Atalhos', 'Ler página em voz alta', 'Pausar', 'Parar', 'Redefinir', 'Fechar', 'Filtrar 30 idiomas…', 'Abrir no Google Tradutor ↗', 'ON', 'OFF'],
+    'ru': ['Доступность и язык', '30 языков · Полный перевод · WCAG 2.2 AAA', 'Перейти к основному содержимому', 'Перейти к навигации', 'Язык и доступность', 'Языки', 'Доступность', 'Клавиши', 'Читать страницу вслух', 'Пауза', 'Стоп', 'Сбросить всё', 'Закрыть', 'Поиск среди 30 языков…', 'Открыть в Google Переводчике ↗', 'ВКЛ', 'ВЫКЛ'],
+    'ja': ['アクセシビリティと言語', '30言語 · ページ全体翻訳 · WCAG 2.2 AAA', 'メインコンテンツへスキップ', 'ナビゲーションへスキップ', '言語・アクセシビリティ', '言語', '支援設定', '操作キー', 'ページを読み上げる', '一時停止', '停止', 'すべてリセット', '閉じる', '30言語から検索…', 'Google 翻訳で開く ↗', 'ON', 'OFF'],
+    'pa': ['ਪਹੁੰਚਯੋਗਤਾ ਅਤੇ ਭਾਸ਼ਾ', '30 ਭਾਸ਼ਾਵਾਂ · ਪੂਰਾ ਪੰਨਾ ਅਨੁਵਾਦ · WCAG 2.2 AAA', 'ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ', 'ਨੈਵੀਗੇਸ਼ਨ ਤੇ ਜਾਓ', 'ਭਾਸ਼ਾ ਅਤੇ ਪਹੁੰਚਯੋਗਤਾ', 'ਭਾਸ਼ਾਵਾਂ', 'ਪਹੁੰਚਯੋਗਤਾ', 'ਸ਼ਾਰਟਕੱਟ', 'ਪੰਨਾ ਉੱਚੀ ਪੜ੍ਹੋ', 'ਰੋਕੋ', 'ਬੰਦ ਕਰੋ', 'ਰੀਸੈੱਟ', 'ਬੰਦ ਕਰੋ', '30 ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ…', 'Google Translate ਵਿੱਚ ਖੋਲ੍ਹੋ ↗', 'ਚਾਲੂ', 'ਬੰਦ'],
+    'de': ['Barrierefreiheit & Sprache', '30 Sprachen · Vollübersetzung · WCAG 2.2 AAA', 'Zum Hauptinhalt springen', 'Zur Navigation springen', 'Sprache & Barrierefreiheit', 'Sprachen', 'Barrierefrei', 'Tastenkürzel', 'Seite vorlesen', 'Pause', 'Stopp', 'Zurücksetzen', 'Schließen', '30 Sprachen filtern…', 'In Google Übersetzer öffnen ↗', 'AN', 'AUS'],
+    'jv': ['Aksesibilitas & Basa', '30 basa · Terjemahan kebak · WCAG 2.2 AAA', 'Langsung menyang isi utama', 'Langsung menyang navigasi', 'Basa & Aksesibilitas', 'Basa', 'Aksesibilitas', 'Pintasan', 'Waca kaca kanthi swara', 'Leren', 'Mandheg', 'Reset kabeh', 'Tutup', 'Golek 30 basa…', 'Bukak ing Google Translate ↗', 'ON', 'OFF'],
+    'ko': ['접근성 및 언어', '30개 언어 · 전체 페이지 번역 · WCAG 2.2 AAA', '본문으로 건너뛰기', '내비게이션으로 건너뛰기', '언어 및 접근성', '언어', '접근성', '단축키', '페이지 읽어주기', '일시정지', '중지', '모두 초기화', '닫기', '30개 언어 검색…', 'Google 번역에서 열기 ↗', '켜짐', '꺼짐'],
+    'fr': ['Accessibilité et langue', '30 langues · Traduction complète · WCAG 2.2 AAA', 'Aller au contenu principal', 'Aller à la navigation', 'Langue et accessibilité', 'Langues', 'Accessibilité', 'Raccourcis', 'Lire la page à haute voix', 'Pause', 'Arrêter', 'Réinitialiser', 'Fermer', 'Filtrer 30 langues…', 'Ouvrir dans Google Traduction ↗', 'ON', 'OFF'],
+    'te': ['యాక్సెసిబిలిటీ & భాష', '30 భాషలు · పూర్తి పేజీ అనువాదం · WCAG 2.2 AAA', 'ప్రధాన కంటెంట్‌కు వెళ్ళండి', 'నావిగేషన్‌కు వెళ్ళండి', 'భాష & యాక్సెసిబిలిటీ', 'భాషలు', 'యాక్సెసిబిలిటీ', 'షార్ట్‌కట్‌లు', 'పేజీని చదివి వినిపించు', 'పాజ్', 'ఆపు', 'రీసెట్ చేయి', 'మూసివేయి', '30 భాషలను శోధించండి…', 'Google Translate‌లో తెరువు ↗', 'ఆన్', 'ఆఫ్'],
+    'vi': ['Trợ năng & Ngôn ngữ', '30 ngôn ngữ · Dịch toàn trang · WCAG 2.2 AAA', 'Chuyển đến nội dung chính', 'Chuyển đến điều hướng', 'Ngôn ngữ & Trợ năng', 'Ngôn ngữ', 'Trợ năng', 'Phím tắt', 'Đọc trang thành tiếng', 'Tạm dừng', 'Dừng', 'Đặt lại tất cả', 'Đóng', 'Tìm 30 ngôn ngữ…', 'Mở bằng Google Dịch ↗', 'BẬT', 'TẮT'],
+    'mr': ['सुलभता आणि भाषा', '30 भाषा · संपूर्ण पृष्ठ भाषांतर · WCAG 2.2 AAA', 'मुख्य मजकुरावर जा', 'नेव्हिगेशनवर जा', 'भाषा आणि सुलभता', 'भाषा', 'सुलभता', 'शॉर्टकट', 'पृष्ठ मोठ्याने वाचा', 'थांबवा', 'बंद करा', 'रीसेट करा', 'बंद करा', '30 भाषा शोधा…', 'Google अनुवाद मध्ये उघडा ↗', 'सुरू', 'बंद'],
+    'ta': ['அணுகல்தன்மை & மொழி', '30 மொழிகள் · முழுப் பக்க மொழிபெயர்ப்பு · WCAG 2.2 AAA', 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்', 'வழிசெலுத்தலுக்குச் செல்லவும்', 'மொழி & அணுகல்தன்மை', 'மொழிகள்', 'அணுகல்தன்மை', 'குறுக்குவழிகள்', 'பக்கத்தை உரக்கப் படி', 'இடைநிறுத்து', 'நிறுத்து', 'மீட்டமை', 'மூடு', '30 மொழிகளைத் தேடு…', 'Google Translate இல் திற ↗', 'இயக்கம்', 'நிறுத்தம்'],
+    'tr': ['Erişilebilirlik ve Dil', '30 dil · Tam sayfa çeviri · WCAG 2.2 AAA', 'Ana içeriğe atla', 'Gezinmeye atla', 'Dil ve Erişilebilirlik', 'Diller', 'Erişilebilirlik', 'Kısayollar', 'Sayfayı sesli oku', 'Duraklat', 'Durdur', 'Tümünü sıfırla', 'Kapat', '30 dilde ara…', 'Google Çeviri’de aç ↗', 'AÇIK', 'KAPALI'],
+    'ur': ['رسائی اور زبان', '30 زبانیں · مکمل ترجمہ · WCAG 2.2 AAA', 'مرکزی مواد پر جائیں', 'نیویگیشن پر جائیں', 'زبان اور رسائی', 'زبانیں', 'رسائی', 'شارٹ کٹس', 'صفحہ بلند آواز میں پڑھیں', 'روکیں', 'بند کریں', 'ری سیٹ کریں', 'بند کریں', '30 زبانیں تلاش کریں…', 'Google Translate میں کھولیں ↗', 'آن', 'آف'],
+    'it': ['Accessibilità e lingua', '30 lingue · Traduzione completa · WCAG 2.2 AAA', 'Vai al contenuto principale', 'Vai alla navigazione', 'Lingua e accessibilità', 'Lingue', 'Accessibilità', 'Scorciatoie', 'Leggi la pagina ad alta voce', 'Pausa', 'Ferma', 'Ripristina tutto', 'Chiudi', 'Filtra 30 lingue…', 'Apri in Google Traduttore ↗', 'ON', 'OFF'],
+    'th': ['การเข้าถึงและภาษา', '30 ภาษา · แปลทั้งหน้า · WCAG 2.2 AAA', 'ข้ามไปยังเนื้อหาหลัก', 'ข้ามไปยังเมนูนำทาง', 'ภาษาและการเข้าถึง', 'ภาษา', 'การเข้าถึง', 'คีย์ลัด', 'อ่านออกเสียงหน้านี้', 'หยุดชั่วคราว', 'หยุด', 'รีเซ็ตทั้งหมด', 'ปิด', 'ค้นหา 30 ภาษา…', 'เปิดใน Google แปลภาษา ↗', 'เปิด', 'ปิด'],
+    'pl': ['Dostępność i język', '30 języków · Pełne tłumaczenie · WCAG 2.2 AAA', 'Przejdź do głównej treści', 'Przejdź do nawigacji', 'Język i dostępność', 'Języki', 'Dostępność', 'Skróty', 'Czytaj stronę na głos', 'Pauza', 'Stop', 'Resetuj wszystko', 'Zamknij', 'Filtruj 30 języków…', 'Otwórz w Tłumaczu Google ↗', 'WŁ', 'WYŁ'],
+    'uk': ['Доступність і мова', '30 мов · Повний переклад · WCAG 2.2 AAA', 'Перейти до основного вмісту', 'Перейти до навігації', 'Мова і доступність', 'Мови', 'Доступність', 'Клавіші', 'Читати сторінку вголос', 'Пауза', 'Стоп', 'Скинути все', 'Закрити', 'Пошук серед 30 мов…', 'Відкрити в Google Перекладачі ↗', 'УВІМК', 'ВИМК'],
+    'fa': ['دسترسی‌پذیری و زبان', '۳۰ زبان · ترجمه کامل · WCAG 2.2 AAA', 'پرش به محتوای اصلی', 'پرش به ناوبری', 'زبان و دسترسی‌پذیری', 'زبان‌ها', 'دسترسی‌پذیری', 'میان‌برها', 'خواندن صفحه با صدای بلند', 'مکث', 'توقف', 'بازنشانی همه', 'بستن', 'جستجو در ۳۰ زبان…', 'باز کردن در ترجمه گوگل ↗', 'روشن', 'خاموش'],
+    'id': ['Aksesibilitas & Bahasa', '30 bahasa · Terjemahan penuh · WCAG 2.2 AAA', 'Lewati ke konten utama', 'Lewati ke navigasi', 'Bahasa & Aksesibilitas', 'Bahasa', 'Aksesibilitas', 'Pintasan', 'Bacakan halaman', 'Jeda', 'Berhenti', 'Atur ulang', 'Tutup', 'Cari 30 bahasa…', 'Buka di Google Terjemahan ↗', 'ON', 'OFF'],
+    'nl': ['Toegankelijkheid & Taal', '30 talen · Volledige vertaling · WCAG 2.2 AAA', 'Ga naar hoofdinhoud', 'Ga naar navigatie', 'Taal & Toegankelijkheid', 'Talen', 'Toegankelijk', 'Sneltoetsen', 'Lees pagina voor', 'Pauze', 'Stop', 'Alles resetten', 'Sluiten', 'Filter 30 talen…', 'Openen in Google Translate ↗', 'AAN', 'UIT'],
+    'he': ['נגישות ושפה', '30 שפות · תרגום מלא · WCAG 2.2 AAA', 'דלג לתוכן הראשי', 'דלג לניווט', 'שפה ונגישות', 'שפות', 'נגישות', 'קיצורים', 'קריאת העמוד בקול', 'השהה', 'עצור', 'איפוס הכל', 'סגור', 'חפש ב-30 שפות…', 'פתח ב-Google Translate ↗', 'פעיל', 'כבוי'],
+    'sv': ['Tillgänglighet & Språk', '30 språk · Helöversättning · WCAG 2.2 AAA', 'Hoppa till huvudinnehåll', 'Hoppa till navigering', 'Språk & Tillgänglighet', 'Språk', 'Tillgänglig', 'Genvägar', 'Läs upp sidan', 'Pausa', 'Stoppa', 'Återställ allt', 'Stäng', 'Filtrera 30 språk…', 'Öppna i Google Översätt ↗', 'PÅ', 'AV']
   };
 
   var DEFAULTS = {
@@ -144,7 +131,7 @@
 
   function loadPrefs() {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
+      var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
         return Object.assign({}, DEFAULTS, parsed);
@@ -167,11 +154,19 @@
   var uiRoot = null;
   var drawerEl = null;
   var backdropEl = null;
-  var fabEl = null;
+  var footerSlotEl = null;
+  var footerBtnEl = null;
   var liveEl = null;
   var rulerTop = null;
   var rulerBot = null;
   var rulerBand = null;
+  var gtLoading = false;
+  var gtReady = false;
+  var gtError = false;
+  var txStatusState = 'idle'; // idle | busy | ok | error
+  var txStatusText = '';
+  var pendingGtLang = null;
+  var footerTimer = null;
 
   function getLangMeta(code) {
     for (var i = 0; i < LANGS.length; i++) {
@@ -191,6 +186,207 @@
     setTimeout(function () {
       liveEl.textContent = msg;
     }, 40);
+  }
+
+  function setTxStatus(state, text) {
+    txStatusState = state;
+    txStatusText = text;
+    if (!drawerEl) return;
+    var el = drawerEl.querySelector('#ua11y-tx-status');
+    if (el) {
+      el.setAttribute('data-state', state);
+      el.textContent = text;
+    }
+  }
+
+  /* -------------------------------------------------------------------
+   * Google Translate Element Integration (real full-page translation)
+   * ------------------------------------------------------------------- */
+  function isIpOrLocalhost(host) {
+    if (!host || host === 'localhost') return true;
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;
+    if (host.indexOf(':') >= 0) return true;
+    return false;
+  }
+
+  function getDomainVariants() {
+    var host = window.location.hostname || '';
+    var variants = [''];
+    if (!isIpOrLocalhost(host)) {
+      var parts = host.split('.');
+      if (parts.length >= 2) {
+        var root = parts.slice(-2).join('.');
+        variants.push(host);
+        variants.push('.' + host);
+        variants.push(root);
+        variants.push('.' + root);
+      }
+    }
+    return variants.filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+  }
+
+  function hasGoogTransCookie() {
+    return /(?:^|;\s*)googtrans=\/[^;]+/.test(document.cookie || '');
+  }
+
+  function clearGoogTransCookies() {
+    getDomainVariants().forEach(function (dom) {
+      var base = 'googtrans=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+      document.cookie = dom ? (base + '; domain=' + dom) : base;
+    });
+  }
+
+  function setGoogTransCookie(langCode) {
+    if (langCode === 'en') {
+      clearGoogTransCookies();
+      return;
+    }
+    var val = '/en/' + toGtCode(langCode);
+    var host = window.location.hostname || '';
+    document.cookie = 'googtrans=' + val + '; path=/; SameSite=Lax';
+    if (!isIpOrLocalhost(host)) {
+      var parts = host.split('.');
+      if (parts.length >= 2) {
+        var root = '.' + parts.slice(-2).join('.');
+        document.cookie = 'googtrans=' + val + '; path=/; domain=' + root + '; SameSite=Lax';
+      }
+    }
+  }
+
+  function ensureGtHost() {
+    var host = document.getElementById('ua11y-gt-host');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'ua11y-gt-host';
+      host.className = 'notranslate';
+      host.setAttribute('translate', 'no');
+      host.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(host);
+    }
+    return host;
+  }
+
+  function applyComboValue(langCode, attempt) {
+    var tries = attempt || 0;
+    var gtCode = toGtCode(langCode);
+    var combo = document.querySelector('#ua11y-gt-host select.goog-te-combo') || document.querySelector('select.goog-te-combo');
+    if (combo) {
+      var hasOpt = false;
+      for (var i = 0; i < combo.options.length; i++) {
+        if (combo.options[i].value === gtCode) { hasOpt = true; break; }
+      }
+      if (!hasOpt && tries < 25) {
+        setTimeout(function () { applyComboValue(langCode, tries + 1); }, 180);
+        return;
+      }
+      if (combo.value !== gtCode) {
+        combo.value = gtCode;
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var meta = getLangMeta(langCode);
+      setTxStatus('ok', 'Translating full page → ' + meta[1] + ' (' + meta[2] + ')');
+      setTimeout(function () {
+        // Re-assert RTL/LTR direction on document root for Arabic/Urdu/Persian/Hebrew
+        document.documentElement.setAttribute('dir', meta[3]);
+        document.documentElement.setAttribute('lang', meta[0]);
+      }, 650);
+      return;
+    }
+    if (tries < 40) {
+      setTimeout(function () { applyComboValue(langCode, tries + 1); }, 200);
+    } else {
+      gtError = true;
+      setTxStatus('error', 'Translator blocked by browser/ad-blocker — use link below.');
+    }
+  }
+
+  function loadGoogleTranslate(targetLang) {
+    if (targetLang === 'en') return;
+    pendingGtLang = targetLang;
+    setGoogTransCookie(targetLang);
+    ensureGtHost();
+    setTxStatus('busy', 'Translating full page…');
+
+    if (gtReady) {
+      applyComboValue(targetLang, 0);
+      return;
+    }
+
+    if (!window.__ua11yGtInit) {
+      window.__ua11yGtInit = function () {
+        try {
+          new window.google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: INCLUDED_GT_LANGS,
+            autoDisplay: false,
+            multilanguagePage: true
+          }, 'ua11y-gt-host');
+          gtReady = true;
+          gtLoading = false;
+          if (pendingGtLang && pendingGtLang !== 'en') {
+            applyComboValue(pendingGtLang, 0);
+          }
+        } catch (_) {
+          gtLoading = false;
+          gtError = true;
+          setTxStatus('error', 'Translator failed to initialize — use link below.');
+        }
+      };
+    }
+
+    if (gtLoading) return;
+    gtLoading = true;
+    gtError = false;
+
+    var script = document.createElement('script');
+    script.id = 'ua11y-gt-script';
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=__ua11yGtInit';
+    script.async = true;
+    script.defer = true;
+    script.onerror = function () {
+      gtLoading = false;
+      gtError = true;
+      setTxStatus('error', 'Translator blocked by network/ad-blocker — use link below.');
+    };
+    document.head.appendChild(script);
+
+    setTimeout(function () {
+      if (!gtReady && gtLoading) {
+        gtLoading = false;
+        gtError = true;
+        setTxStatus('error', 'Translator timed out — use link below.');
+      }
+    }, 10000);
+  }
+
+  function selectLanguage(langCode) {
+    var meta = getLangMeta(langCode);
+    var wasTranslated =
+      document.documentElement.classList.contains('translated-ltr') ||
+      document.documentElement.classList.contains('translated-rtl') ||
+      hasGoogTransCookie() ||
+      (prefs.lang !== 'en');
+
+    prefs.lang = meta[0];
+    applyDomPrefs();
+
+    if (meta[0] === 'en') {
+      pendingGtLang = null;
+      clearGoogTransCookies();
+      setTxStatus('ok', 'Original English');
+      renderUI();
+      announce('Language reset to English.');
+      if (wasTranslated) {
+        setTimeout(function () { window.location.reload(); }, 80);
+      }
+      return;
+    }
+
+    renderUI();
+    loadGoogleTranslate(meta[0]);
+    announce('Translating full page to ' + meta[2] + (meta[3] === 'rtl' ? ' (right to left)' : ''));
   }
 
   function applyDomPrefs() {
@@ -214,36 +410,66 @@
     savePrefs();
   }
 
-  // Reversible nav/label translation pass across top-level nav & button elements
-  function translateSiteChrome(langCode) {
-    var dict = NAV_I18N[langCode] || {};
-    var nodes = document.querySelectorAll('nav a, nav button, header a, header button, footer a');
-    nodes.forEach(function (el) {
-      if (el.closest('.ua11y-ui-root') || el.closest('.ua11y-skip-links')) return;
-      if (el.children.length > 0 && el.querySelector('svg, img')) {
-        // Handle simple icon + text leaf nodes
-        el.childNodes.forEach(function (cn) {
-          if (cn.nodeType === 3) {
-            var orig = cn.__ua11yOrig;
-            var cur = cn.nodeValue.trim();
-            if (!orig && cur) { orig = cur; cn.__ua11yOrig = orig; }
-            if (!orig) return;
-            var next = (langCode !== 'en' && dict[orig]) ? dict[orig] : orig;
-            if (cur !== next) cn.nodeValue = cn.nodeValue.replace(cur, next);
-          }
-        });
-        return;
-      }
-      if (el.children.length > 0) return;
-      var origTxt = el.getAttribute('data-ua11y-orig');
-      var curTxt = el.textContent.trim();
-      if (!origTxt && curTxt) {
-        origTxt = curTxt;
-        el.setAttribute('data-ua11y-orig', origTxt);
-      }
-      if (!origTxt) return;
-      el.textContent = (langCode !== 'en' && dict[origTxt]) ? dict[origTxt] : origTxt;
+  /* -------------------------------------------------------------------
+   * Inline Footer Launcher (replaces floating button completely)
+   * ------------------------------------------------------------------- */
+  function createFooterLauncher() {
+    if (footerSlotEl) return footerSlotEl;
+    footerSlotEl = document.createElement('div');
+    footerSlotEl.className = 'ua11y-footer-slot notranslate';
+    footerSlotEl.setAttribute('translate', 'no');
+
+    footerBtnEl = document.createElement('button');
+    footerBtnEl.type = 'button';
+    footerBtnEl.className = 'ua11y-footer-btn notranslate';
+    footerBtnEl.setAttribute('translate', 'no');
+    footerBtnEl.setAttribute('aria-haspopup', 'dialog');
+    footerBtnEl.setAttribute('aria-expanded', 'false');
+    footerBtnEl.setAttribute('aria-controls', 'ua11y-drawer');
+    footerBtnEl.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="10"/>' +
+        '<path d="M2 12h20"/>' +
+        '<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' +
+      '</svg>' +
+      '<span class="ua11y-fab-label">' + t(4) + '</span>' +
+      '<span class="ua11y-fab-badge">EN</span>';
+    footerBtnEl.addEventListener('click', toggleDrawer);
+    footerSlotEl.appendChild(footerBtnEl);
+    return footerSlotEl;
+  }
+
+  function pickTargetFooter() {
+    var footers = document.querySelectorAll('footer');
+    if (!footers.length) return null;
+    for (var i = footers.length - 1; i >= 0; i--) {
+      var f = footers[i];
+      if (f.closest('.ua11y-ui-root')) continue;
+      if (f.offsetParent !== null || f.getClientRects().length > 0) return f;
+    }
+    return footers[footers.length - 1];
+  }
+
+  function ensureFooterLauncher() {
+    var footer = pickTargetFooter();
+    if (!footer) return;
+    var slot = createFooterLauncher();
+    if (!footer.contains(slot)) {
+      footer.appendChild(slot);
+    }
+    // Remove any accidental duplicates
+    var extras = document.querySelectorAll('.ua11y-footer-slot');
+    extras.forEach(function (node) {
+      if (node !== slot) node.remove();
     });
+  }
+
+  function scheduleFooterCheck() {
+    if (footerTimer) return;
+    footerTimer = setTimeout(function () {
+      footerTimer = null;
+      ensureFooterLauncher();
+    }, 150);
   }
 
   // Screen-reader & semantic landmark hygiene pass (safe, non-destructive)
@@ -298,7 +524,7 @@
     if (sel.length > 3) return sel.slice(0, 6000);
     var container = document.querySelector('main, [role="main"], article, #root') || document.body;
     var clone = container.cloneNode(true);
-    clone.querySelectorAll('.ua11y-ui-root, .ua11y-skip-links, script, style, svg, canvas, pre[aria-hidden="true"], [aria-hidden="true"]').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('.ua11y-ui-root, .ua11y-skip-links, .ua11y-footer-slot, #ua11y-gt-host, script, style, svg, canvas, pre[aria-hidden="true"], [aria-hidden="true"]').forEach(function (n) { n.remove(); });
     return (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 6000);
   }
 
@@ -374,7 +600,7 @@
     drawerEl.classList.add('open');
     backdropEl.classList.add('open');
     drawerEl.setAttribute('aria-hidden', 'false');
-    fabEl.setAttribute('aria-expanded', 'true');
+    if (footerBtnEl) footerBtnEl.setAttribute('aria-expanded', 'true');
     setTimeout(function () {
       var closeBtn = drawerEl.querySelector('.ua11y-close');
       if (closeBtn) closeBtn.focus();
@@ -387,11 +613,11 @@
     drawerEl.classList.remove('open');
     backdropEl.classList.remove('open');
     drawerEl.setAttribute('aria-hidden', 'true');
-    fabEl.setAttribute('aria-expanded', 'false');
+    if (footerBtnEl) footerBtnEl.setAttribute('aria-expanded', 'false');
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
-    } else if (fabEl) {
-      fabEl.focus();
+    } else if (footerBtnEl) {
+      footerBtnEl.focus();
     }
     announce(t(0) + ' closed.');
   }
@@ -414,11 +640,16 @@
   function renderUI() {
     if (!uiRoot) return;
     var meta = getLangMeta(prefs.lang);
-    var translateHref = 'https://translate.google.com/translate?sl=en&tl=' + encodeURIComponent(prefs.lang === 'en' ? 'es' : prefs.lang) + '&u=' + encodeURIComponent(window.location.href);
+    var gtTarget = prefs.lang === 'en' ? 'es' : toGtCode(prefs.lang);
+    var translateHref = 'https://translate.google.com/translate?sl=en&tl=' + encodeURIComponent(gtTarget) + '&u=' + encodeURIComponent(window.location.href);
 
-    fabEl.setAttribute('aria-label', t(0) + ' (Alt+A)');
-    fabEl.querySelector('.ua11y-fab-label').textContent = t(4);
-    fabEl.querySelector('.ua11y-fab-badge').textContent = meta[0].toUpperCase();
+    if (footerBtnEl) {
+      footerBtnEl.setAttribute('aria-label', t(0) + ' (Alt+A)');
+      var fl = footerBtnEl.querySelector('.ua11y-fab-label');
+      var fb = footerBtnEl.querySelector('.ua11y-fab-badge');
+      if (fl) fl.textContent = t(4);
+      if (fb) fb.textContent = meta[0].toUpperCase();
+    }
 
     var skipMain = document.getElementById('ua11y-skip-main');
     var skipNav = document.getElementById('ua11y-skip-nav');
@@ -426,6 +657,9 @@
     if (skipMain) skipMain.textContent = t(2);
     if (skipNav) skipNav.textContent = t(3);
     if (skipOpen) skipOpen.textContent = t(0);
+
+    var statusLabel = txStatusText || (prefs.lang === 'en' ? 'Original English' : ('Translated → ' + meta[1]));
+    var statusState = txStatusState === 'idle' ? (prefs.lang === 'en' ? 'ok' : 'busy') : txStatusState;
 
     var langButtonsHtml = LANGS.map(function (l) {
       var pressed = l[0] === prefs.lang;
@@ -461,13 +695,14 @@
         '<div class="ua11y-panel ' + (activeTab === 'lang' ? 'active' : '') + '" role="tabpanel">' +
           '<div class="ua11y-group">' +
             '<h3 class="ua11y-group-title">' + t(5) + ' · LTR &amp; RTL</h3>' +
+            '<div id="ua11y-tx-status" class="ua11y-tx-status" data-state="' + statusState + '" role="status">' + statusLabel + '</div>' +
             '<label for="ua11y-lang-search" class="ua11y-sr-only">' + t(13) + '</label>' +
             '<input id="ua11y-lang-search" class="ua11y-input" type="search" placeholder="' + t(13) + '" autocomplete="off">' +
             '<div class="ua11y-lang-grid" id="ua11y-lang-grid">' + langButtonsHtml + '</div>' +
             '<div class="ua11y-btn-row" style="margin-top:12px;">' +
-              '<a class="ua11y-action" href="' + translateHref + '" target="_blank" rel="noopener noreferrer">' + t(14) + '</a>' +
+              '<a class="ua11y-action secondary" href="' + translateHref + '" target="_blank" rel="noopener noreferrer">' + t(14) + '</a>' +
             '</div>' +
-            '<p class="ua11y-note">Updates HTML <code>lang</code>, <code>dir</code> (RTL for Arabic, Urdu, Persian, Hebrew), UI controls, navigation, and screen-reader TTS voice locally with zero tracking scripts. Use the button above or your browser translator for full long-form docs.</p>' +
+            '<p class="ua11y-note">Selecting any language translates the entire website in-place automatically (including headings, body copy, cards, and buttons) and sets RTL layout for Arabic, Urdu, Persian, and Hebrew. Select <strong>English</strong> to restore the original page. Fallback link above works if an ad-blocker blocks Google Translate.</p>' +
           '</div>' +
         '</div>' +
         '<div class="ua11y-panel ' + (activeTab === 'access' ? 'active' : '') + '" role="tabpanel">' +
@@ -544,12 +779,21 @@
     if (doneBtn) doneBtn.addEventListener('click', closeDrawer);
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        var wasTranslated =
+          document.documentElement.classList.contains('translated-ltr') ||
+          document.documentElement.classList.contains('translated-rtl') ||
+          hasGoogTransCookie() ||
+          prefs.lang !== 'en';
         stopSpeech();
+        clearGoogTransCookies();
         prefs = Object.assign({}, DEFAULTS);
         applyDomPrefs();
-        translateSiteChrome('en');
+        setTxStatus('ok', 'Original English');
         renderUI();
         announce('All accessibility and language settings reset.');
+        if (wasTranslated) {
+          setTimeout(function () { window.location.reload(); }, 80);
+        }
       });
     }
 
@@ -575,12 +819,7 @@
 
     drawerEl.querySelectorAll('.ua11y-lang-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        prefs.lang = btn.getAttribute('data-lang');
-        applyDomPrefs();
-        translateSiteChrome(prefs.lang);
-        var m = getLangMeta(prefs.lang);
-        renderUI();
-        announce('Language set to ' + m[2] + (m[3] === 'rtl' ? ' (right to left)' : ''));
+        selectLanguage(btn.getAttribute('data-lang'));
       });
     });
 
@@ -670,9 +909,10 @@
     applyDomPrefs();
     injectSvgFilters();
 
-    // Skip links (first Tab stops)
+    // Skip links (first Tab stops, focus-only — invisible until focused)
     var skipWrap = document.createElement('div');
-    skipWrap.className = 'ua11y-skip-links';
+    skipWrap.className = 'ua11y-skip-links notranslate';
+    skipWrap.setAttribute('translate', 'no');
     skipWrap.setAttribute('role', 'navigation');
     skipWrap.setAttribute('aria-label', 'Skip links');
     skipWrap.innerHTML =
@@ -689,32 +929,16 @@
     });
     document.getElementById('ua11y-skip-open').addEventListener('click', openDrawer);
 
-    // UI Root
+    // UI Root (NO floating button!)
     uiRoot = document.createElement('div');
-    uiRoot.className = 'ua11y-ui-root';
+    uiRoot.className = 'ua11y-ui-root notranslate';
+    uiRoot.setAttribute('translate', 'no');
 
     liveEl = document.createElement('div');
     liveEl.className = 'ua11y-sr-only';
     liveEl.setAttribute('aria-live', 'polite');
     liveEl.setAttribute('aria-atomic', 'true');
     uiRoot.appendChild(liveEl);
-
-    fabEl = document.createElement('button');
-    fabEl.type = 'button';
-    fabEl.className = 'ua11y-fab';
-    fabEl.setAttribute('aria-haspopup', 'dialog');
-    fabEl.setAttribute('aria-expanded', 'false');
-    fabEl.setAttribute('aria-controls', 'ua11y-drawer');
-    fabEl.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<circle cx="12" cy="12" r="10"/>' +
-        '<path d="M2 12h20"/>' +
-        '<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' +
-      '</svg>' +
-      '<span class="ua11y-fab-label">' + t(4) + '</span>' +
-      '<span class="ua11y-fab-badge">EN</span>';
-    fabEl.addEventListener('click', toggleDrawer);
-    uiRoot.appendChild(fabEl);
 
     backdropEl = document.createElement('div');
     backdropEl.className = 'ua11y-backdrop';
@@ -723,7 +947,8 @@
 
     drawerEl = document.createElement('aside');
     drawerEl.id = 'ua11y-drawer';
-    drawerEl.className = 'ua11y-drawer';
+    drawerEl.className = 'ua11y-drawer notranslate';
+    drawerEl.setAttribute('translate', 'no');
     drawerEl.setAttribute('role', 'dialog');
     drawerEl.setAttribute('aria-modal', 'true');
     drawerEl.setAttribute('aria-labelledby', 'ua11y-heading');
@@ -742,13 +967,26 @@
     document.body.appendChild(rulerBot);
 
     document.body.appendChild(uiRoot);
+    ensureFooterLauncher();
     renderUI();
     runA11yHygiene();
-    translateSiteChrome(prefs.lang);
 
-    // Re-run hygiene safely after SPA hydration / route changes
-    setTimeout(function () { runA11yHygiene(); translateSiteChrome(prefs.lang); }, 800);
-    setTimeout(function () { runA11yHygiene(); translateSiteChrome(prefs.lang); }, 2200);
+    // Auto-load Google Translate if user previously chose a non-English language
+    if (prefs.lang !== 'en') {
+      loadGoogleTranslate(prefs.lang);
+    } else if (hasGoogTransCookie()) {
+      clearGoogTransCookies();
+    }
+
+    // Re-run footer mount & hygiene cleanly across SPA hydration / route changes
+    setTimeout(function () { ensureFooterLauncher(); runA11yHygiene(); }, 700);
+    setTimeout(function () { ensureFooterLauncher(); runA11yHygiene(); }, 2000);
+    if ('MutationObserver' in window) {
+      var obs = new MutationObserver(function () {
+        scheduleFooterCheck();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
 
     document.addEventListener('pointermove', function (e) {
       if (prefs.ruler) updateRuler(e.clientY);
